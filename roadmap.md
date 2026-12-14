@@ -2,10 +2,11 @@
 
 ## Newsletter replacement
 - [x] Replace newsletter signup with Our Merch and Coming soon
-- [ ] Disable newsletter signup storage and remove deployed email functions
-- [ ] Permanently delete all 9 old subscriber addresses as the owner requested
-- [ ] Remove retired storage entirely if agent permissions allow it
-- [ ] Check the merch section in the preview
+- [x] Disable newsletter signup storage and remove deployed email functions
+- [x] Permanently delete all 9 old subscriber addresses as the owner requested
+- [ ] Remove the empty retired storage table — blocked by the Never allow breaking-migrations permission
+- [x] Check the merch section in the preview
+- [x] Make the merch announcement more exciting with the owner's chosen bold launch teaser and check computer and phone layouts
 
 ## Wrapped
 
