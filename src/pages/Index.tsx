@@ -16,8 +16,8 @@ const Index = () => {
       <About />
       <Programs />
       <StayConnected />
-      <Donate />
       <Merch />
+      <Donate />
       <Contact />
       <Footer />
     </div>
