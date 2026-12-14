@@ -91,9 +91,10 @@
   color: hsl(var(--wrapped-foreground));
   padding: 0.8rem 1.2rem;
   outline: none;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
+.wrapped-input:hover,
 .wrapped-input:focus {
   border-color: hsl(var(--wrapped-gold));
   box-shadow: 0 0 0 3px hsl(var(--wrapped-gold) / 0.14), 0 0 20px 2px hsl(var(--wrapped-gold) / 0.2);

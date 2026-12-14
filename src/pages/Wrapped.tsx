@@ -128,7 +128,7 @@ const Wrapped = () => {
                     aria-label="Your Full Name"
                     placeholder="Your Full Name"
                     autoComplete="name"
-                    className="wrapped-input interactive-card cursor-text text-center"
+                    className="wrapped-input cursor-text text-center"
                     value={nameInput}
                     maxLength={120}
                     onChange={(event) => setNameInput(event.target.value)}
