@@ -5,7 +5,7 @@ const STORY_WIDTH = 1080;
 const STORY_HEIGHT = 1920;
 
 function cssColor(token: string) {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  const value = getComputedStyle(document.querySelector(".wrapped-root") ?? document.documentElement).getPropertyValue(token).trim();
   return `hsl(${value})`;
 }
 

@@ -304,6 +304,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      set_wrapped_matching: { Args: { _opt_in: boolean }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

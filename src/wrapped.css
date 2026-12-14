@@ -326,3 +326,20 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.wrapped-twin-stage { display: grid; margin-top: 2rem; }
+.wrapped-twin-stage > * { grid-area: 1 / 1; }
+.wrapped-twin-wait { animation: wrapped-pulse 800ms ease-in-out 3, wrapped-twin-out 400ms ease-in 2400ms forwards; }
+.wrapped-twin-reveal { animation: wrapped-twin-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 2800ms both; }
+
+@keyframes wrapped-twin-out { to { opacity: 0; transform: scale(0.6); } }
+@keyframes wrapped-twin-in {
+  from { opacity: 0; transform: scale(1.5); filter: blur(18px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-root *, .wrapped-root *::before, .wrapped-root *::after { animation-delay: 0s !important; }
+}
+
+.wrapped-root :is(h1, h2, h3, h4):not(.wrapped-display):not(.wrapped-scene-title) { font-family: "Manrope", sans-serif; }

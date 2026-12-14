@@ -15,6 +15,13 @@
       "when": 1797286706160,
       "tag": "0001_optimize_wrapped_participant_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797287050769,
+      "tag": "0002_wrapped_publish_rules_and_streak_fix",
+      "breakpoints": true
     }
   ]
 }
