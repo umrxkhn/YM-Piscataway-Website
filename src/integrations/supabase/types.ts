@@ -33,15 +33,280 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wrapped_attendance: {
+        Row: {
+          activity: string
+          created_at: string
+          event_date: string
+          event_name: string
+          hours: number
+          id: string
+          participant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity?: string
+          created_at?: string
+          event_date: string
+          event_name: string
+          hours?: number
+          id?: string
+          participant_id: string
+        }
+        Update: {
+          activity?: string
+          created_at?: string
+          event_date?: string
+          event_name?: string
+          hours?: number
+          id?: string
+          participant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wrapped_attendance_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "wrapped_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wrapped_matches: {
+        Row: {
+          created_at: string
+          id: string
+          participant_a_id: string
+          participant_b_id: string
+          score: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          participant_a_id: string
+          participant_b_id: string
+          score: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          participant_a_id?: string
+          participant_b_id?: string
+          score?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wrapped_matches_participant_a_id_fkey"
+            columns: ["participant_a_id"]
+            isOneToOne: false
+            referencedRelation: "wrapped_participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wrapped_matches_participant_b_id_fkey"
+            columns: ["participant_b_id"]
+            isOneToOne: false
+            referencedRelation: "wrapped_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wrapped_participants: {
+        Row: {
+          created_at: string
+          display_name: string
+          email: string
+          id: string
+          opted_into_matching: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          email: string
+          id?: string
+          opted_into_matching?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          email?: string
+          id?: string
+          opted_into_matching?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wrapped_personalities: {
+        Row: {
+          activity_keyword: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          min_attendance: number
+          name: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          activity_keyword?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          min_attendance?: number
+          name: string
+          sort_order?: number
+        }
+        Update: {
+          activity_keyword?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          min_attendance?: number
+          name?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      wrapped_settings: {
+        Row: {
+          chapter_name: string
+          created_at: string
+          id: string
+          published: boolean
+          sample_data: boolean
+          story_duration_ms: number
+          subtitle: string
+          title: string
+          updated_at: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_name?: string
+          created_at?: string
+          id?: string
+          published?: boolean
+          sample_data?: boolean
+          story_duration_ms?: number
+          subtitle?: string
+          title?: string
+          updated_at?: string
+          year?: number
+        }
+        Update: {
+          chapter_name?: string
+          created_at?: string
+          id?: string
+          published?: boolean
+          sample_data?: boolean
+          story_duration_ms?: number
+          subtitle?: string
+          title?: string
+          updated_at?: string
+          year?: number
+        }
+        Relationships: []
+      }
+      wrapped_slides: {
+        Row: {
+          accent: string
+          created_at: string
+          description: string
+          eyebrow: string
+          id: string
+          image_key: string | null
+          image_url: string | null
+          is_sample: boolean
+          is_visible: boolean
+          metric: number | null
+          metric_prefix: string
+          metric_suffix: string
+          slide_type: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accent?: string
+          created_at?: string
+          description?: string
+          eyebrow?: string
+          id?: string
+          image_key?: string | null
+          image_url?: string | null
+          is_sample?: boolean
+          is_visible?: boolean
+          metric?: number | null
+          metric_prefix?: string
+          metric_suffix?: string
+          slide_type?: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          accent?: string
+          created_at?: string
+          description?: string
+          eyebrow?: string
+          id?: string
+          image_key?: string | null
+          image_url?: string | null
+          is_sample?: boolean
+          is_visible?: boolean
+          metric?: number | null
+          metric_prefix?: string
+          metric_suffix?: string
+          slide_type?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_personal_wrapped: { Args: Record<PropertyKey, never>; Returns: Json }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -168,6 +433,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
