@@ -49,7 +49,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
     ? `${Math.round((data.twin_score ?? 0) * 100)}% of your nights overlapped`
     : data.opted_into_matching
       ? "No twin yet, your match is still out there"
-      : "Opt into matching to reveal your twin";
+      : "Ask your coordinator to add you to twin matching";
 
   const scenes: StoryScene[] = [
     { id: "p-intro", kind: "text", accent: "gold", eyebrow: `Your ${year}`, title: `${firstName}, this was your year`, description: "Every Friday you showed up became part of the story" },

@@ -296,7 +296,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_personal_wrapped: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_personal_wrapped_by_name: { Args: { _name: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -304,7 +304,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      set_wrapped_matching: { Args: { _opt_in: boolean }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

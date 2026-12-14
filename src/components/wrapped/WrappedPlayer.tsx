@@ -170,7 +170,7 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
               </>
             ) : hasMetric ? (
               <>
-                <p className={`wrapped-scene-number mt-4 ${accentClass}`}>
+                <p className={`wrapped-scene-number mt-4 ${accentClass} ${`${scene.metricPrefix ?? ""}${formatWrappedMetric(Number(scene.metric))}`.length > 4 ? "wrapped-scene-number--long" : ""}`}>
                   {scene.metricPrefix}
                   <CountUp value={Number(scene.metric)} reduced={reduced} />
                   {scene.metricSuffix && <span className="text-[0.28em] tracking-normal">{scene.metricSuffix}</span>}

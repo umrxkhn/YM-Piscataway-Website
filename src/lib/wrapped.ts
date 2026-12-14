@@ -12,6 +12,7 @@ export type ResolvedWrappedSlide = WrappedSlide & { resolvedImageUrl?: string };
 
 export type PersonalWrapped = {
   found: boolean;
+  ambiguous?: boolean;
   display_name?: string;
   opted_into_matching?: boolean;
   year?: number;

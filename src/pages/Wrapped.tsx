@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Download, Play, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import ymLogo from "@/assets/ym-logo.png";
 import WrappedPlayer from "@/components/wrapped/WrappedPlayer";
-import { sendWrappedVerification, useWrappedUser } from "@/hooks/use-wrapped-user";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveWrappedSlides } from "@/lib/wrapped-assets";
 import { personalToScenes, slidesToScenes } from "@/lib/wrapped-scenes";
@@ -12,15 +11,10 @@ import { sharePersonalStory } from "@/lib/wrapped-story";
 import { defaultWrappedSettings, fallbackWrappedSlides, type PersonalWrapped } from "@/lib/wrapped";
 import "@/wrapped.css";
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 const Wrapped = () => {
-  const queryClient = useQueryClient();
-  const { user } = useWrappedUser();
   const [mode, setMode] = useState<"landing" | "chapter" | "personal">("landing");
-  const [email, setEmail] = useState("");
-  const [sending, setSending] = useState(false);
-  const [sentTo, setSentTo] = useState("");
+  const [nameInput, setNameInput] = useState("");
+  const [name, setName] = useState("");
 
   const wrapped = useQuery({
     queryKey: ["wrapped-public"],
@@ -37,10 +31,10 @@ const Wrapped = () => {
   });
 
   const personal = useQuery({
-    queryKey: ["wrapped-personal", user?.id],
-    enabled: Boolean(user),
+    queryKey: ["wrapped-personal", name],
+    enabled: Boolean(name),
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_personal_wrapped");
+      const { data, error } = await supabase.rpc("get_personal_wrapped_by_name", { _name: name });
       if (error) throw error;
       return data as unknown as PersonalWrapped;
     },
@@ -77,36 +71,19 @@ const Wrapped = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [personal.data]);
 
-  const unlock = async (event: React.FormEvent) => {
+  const unlock = (event: React.FormEvent) => {
     event.preventDefault();
-    const trimmed = email.trim().toLowerCase();
-    if (!emailPattern.test(trimmed)) {
-      toast("Please enter a valid email");
+    const trimmed = nameInput.trim().replace(/\s+/g, " ");
+    if (trimmed.length < 2) {
+      toast("Please enter your full name");
       return;
     }
-    setSending(true);
-    const { error } = await sendWrappedVerification(trimmed, "/wrapped");
-    setSending(false);
-    if (error) {
-      toast("We could not send your verification email, please try again in a minute");
-      return;
-    }
-    setSentTo(trimmed);
+    setName(trimmed);
   };
 
-  const setMatching = async (optIn: boolean) => {
-    const { error } = await supabase.rpc("set_wrapped_matching", { _opt_in: optIn });
-    if (error) {
-      toast("Could not update your matching choice");
-      return;
-    }
-    queryClient.invalidateQueries({ queryKey: ["wrapped-personal"] });
-  };
-
-  const signOut = async () => {
-    await supabase.auth.signOut();
-    setSentTo("");
-    setEmail("");
+  const reset = () => {
+    setName("");
+    setNameInput("");
   };
 
   const titleWords = settings.title.split(" ");
@@ -122,14 +99,14 @@ const Wrapped = () => {
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.32em] text-[hsl(var(--wrapped-muted))]">
             Young Muslims · Piscataway
           </p>
-          <h1 className="wrapped-display mt-5 text-[clamp(4.5rem,19vw,9.5rem)]">
+          <h1 className="wrapped-display mt-5 whitespace-nowrap text-[clamp(2.6rem,11.5vw,6.5rem)]">
             {titleWords.map((word) => (
-              <span key={word} className={`block ${/^\d{4}$/.test(word) ? "wrapped-accent-gold" : ""}`}>
+              <span key={word} className={`block ${/^\d{4}$/.test(word) ? "" : "text-gold-gradient"}`}>
                 {word}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-md text-base sm:text-lg text-[hsl(var(--wrapped-foreground)/0.78)]">{settings.subtitle}</p>
+          <p className="font-script mt-5 max-w-md text-2xl sm:text-3xl font-light text-[hsl(var(--wrapped-foreground)/0.8)]">{settings.subtitle}</p>
 
           <div className="mt-8 flex flex-col items-center gap-3">
             <button type="button" className="wrapped-button" disabled={!canPlay} onClick={() => setMode("chapter")}>
@@ -145,46 +122,42 @@ const Wrapped = () => {
             )}
           </div>
 
-          <section className="mt-9 w-full rounded-3xl border border-[hsl(var(--wrapped-foreground)/0.14)] bg-[hsl(var(--wrapped-foreground)/0.04)] p-5 text-left sm:p-6">
+          <section className="mt-9 w-full rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-left sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
-            {!user && !sentTo && (
+            {!name && (
               <>
                 <form onSubmit={unlock} className="mt-4 flex flex-col gap-3 sm:flex-row">
                   <input
-                    type="email"
-                    aria-label="Email address"
-                    placeholder="you@email.com"
+                    type="text"
+                    aria-label="Your full name"
+                    placeholder="Your full name"
+                    autoComplete="name"
                     className="wrapped-input"
-                    value={email}
-                    maxLength={255}
-                    onChange={(event) => setEmail(event.target.value)}
+                    value={nameInput}
+                    maxLength={120}
+                    onChange={(event) => setNameInput(event.target.value)}
                   />
-                  <button type="submit" className="wrapped-button shrink-0" disabled={sending || !settings.published}>
-                    {sending ? "Sending..." : "Unlock"}
+                  <button type="submit" className="wrapped-button shrink-0" disabled={!settings.published}>
+                    Unlock
                   </button>
                 </form>
                 <p className="mt-4 text-xs leading-relaxed text-[hsl(var(--wrapped-muted))]">
-                  Use the email you registered with YM Piscataway. We will send a verification link so only you can see your stats
+                  Enter your first and last name the way you signed in at YM Piscataway
                 </p>
               </>
             )}
 
-            {!user && sentTo && (
-              <div className="mt-4 text-sm leading-relaxed">
-                <p>Check your inbox at <strong>{sentTo}</strong> and open the verification link to unlock your Wrapped</p>
-                <button type="button" className="mt-3 text-[hsl(var(--wrapped-gold))] underline underline-offset-4" onClick={() => setSentTo("")}>
-                  Use a different email
-                </button>
-              </div>
-            )}
-
-            {user && (
+            {name && (
               <div className="mt-4 text-sm leading-relaxed">
                 {personal.isLoading && <p>Loading your Wrapped...</p>}
-                {personal.isError && <p>We could not load your Wrapped, please refresh and try again</p>}
+                {personal.isError && <p>We could not load your Wrapped, please try again</p>}
                 {personal.data && !personal.data.found && (
-                  <p>We could not find attendance for {user.email} yet. Check with your coordinator that this is your registered email</p>
+                  <p>
+                    {personal.data.ambiguous
+                      ? "More than one brother has this name, please ask your coordinator for help"
+                      : `We could not find attendance for ${name} yet. Check the spelling or ask your coordinator`}
+                  </p>
                 )}
                 {personal.data?.found && (
                   <>
@@ -192,19 +165,10 @@ const Wrapped = () => {
                     <button type="button" className="wrapped-button mt-4" onClick={() => setMode("personal")}>
                       <Play size={18} fill="currentColor" /> Play My Wrapped
                     </button>
-                    <label className="mt-4 flex cursor-pointer items-start gap-3 text-xs text-[hsl(var(--wrapped-muted))]">
-                      <input
-                        type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-[hsl(var(--wrapped-gold))]"
-                        checked={Boolean(personal.data.opted_into_matching)}
-                        onChange={(event) => setMatching(event.target.checked)}
-                      />
-                      <span>Include me in Brotherhood Twin matching. Your name is only shown to your twin, and only if they opted in too</span>
-                    </label>
                   </>
                 )}
-                <button type="button" className="mt-4 block text-xs text-[hsl(var(--wrapped-muted))] underline underline-offset-4" onClick={signOut}>
-                  Sign out of {user.email}
+                <button type="button" className="mt-4 block text-xs text-[hsl(var(--wrapped-muted))] underline underline-offset-4" onClick={reset}>
+                  Try a different name
                 </button>
               </div>
             )}

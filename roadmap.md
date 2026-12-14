@@ -6,4 +6,5 @@
 - [x] Add private Wrapped data, administrator roles, and photo storage
 - [x] Test calculations, security-sensitive flows, mobile controls, and production build
 - [ ] Connect the first administrator account once its email is confirmed
-- [ ] Confirm verification emails arrive and a real brother can unlock his Wrapped once attendance is uploaded
+- [x] Switch personal Wrapped to name lookup and match the homepage theme
+- [ ] Try a real brother's personal Wrapped once attendance is uploaded

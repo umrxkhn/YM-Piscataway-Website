@@ -82,24 +82,24 @@ export async function createPersonalStoryBlob(data: PersonalWrapped) {
     context.restore();
   } catch {
     context.fillStyle = gold;
-    context.font = "700 64px sans-serif";
+    context.font = '700 64px "Computer Modern Serif", serif';
     context.textAlign = "center";
     context.fillText("YM", 540, 210);
   }
 
   context.textAlign = "center";
   context.fillStyle = foreground;
-  context.font = "600 28px sans-serif";
+  context.font = '400 28px "Computer Modern Serif", serif';
   context.fillText("YOUNG MUSLIMS · PISCATAWAY", 540, 340);
   context.fillStyle = gold;
-  context.font = "900 118px sans-serif";
+  context.font = '700 118px "Computer Modern Serif", serif';
   context.fillText("MY WRAPPED", 540, 485);
   context.fillStyle = foreground;
-  context.font = "900 150px sans-serif";
+  context.font = '700 150px "Computer Modern Serif", serif';
   context.fillText(String(data.year ?? 2026), 540, 630);
 
   context.fillStyle = foreground;
-  context.font = "700 54px sans-serif";
+  context.font = '700 54px "Computer Modern Serif", serif';
   context.fillText(data.display_name ?? "Brother", 540, 750);
 
   const stats = [
@@ -123,26 +123,26 @@ export async function createPersonalStoryBlob(data: PersonalWrapped) {
     context.stroke();
     context.globalAlpha = 1;
     context.fillStyle = index % 2 ? cyan : gold;
-    context.font = "900 72px sans-serif";
+    context.font = '700 72px "Computer Modern Serif", serif';
     context.fillText(stat.value, x + 220, y + 105);
     context.fillStyle = muted;
-    context.font = "500 27px sans-serif";
+    context.font = '400 27px "Computer Modern Serif", serif';
     context.fillText(stat.label, x + 220, y + 165);
   });
 
   context.fillStyle = foreground;
-  context.font = "800 48px sans-serif";
+  context.font = '700 48px "Computer Modern Serif", serif';
   context.fillText("YOUR YM PERSONALITY", 540, 1480);
   context.fillStyle = gold;
-  context.font = "900 68px sans-serif";
+  context.font = '700 68px "Computer Modern Serif", serif';
   wrapText(context, data.personality ?? "The Day One", 540, 1570, 900, 78, 2);
 
   context.fillStyle = muted;
-  context.font = "500 28px sans-serif";
+  context.font = '400 28px "Computer Modern Serif", serif';
   const footer = data.brotherhood_twin ? `Brotherhood twin: ${data.brotherhood_twin}` : "Every Friday, every halaqah, every memory";
   context.fillText(footer, 540, 1780);
   context.fillStyle = foreground;
-  context.font = "600 25px sans-serif";
+  context.font = '400 25px "Computer Modern Serif", serif';
   context.fillText("ympiscataway.com/wrapped", 540, 1840);
 
   return new Promise<Blob>((resolve, reject) => {
