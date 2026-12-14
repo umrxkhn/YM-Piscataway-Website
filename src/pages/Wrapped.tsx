@@ -117,7 +117,7 @@ const Wrapped = () => {
             )}
           </div>
 
-          <section className="mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
+          <section className="wrapped-unlock-card interactive-card mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
             {!name && (
@@ -128,7 +128,7 @@ const Wrapped = () => {
                     aria-label="Your Full Name"
                     placeholder="Your Full Name"
                     autoComplete="name"
-                    className="wrapped-input text-center"
+                    className="wrapped-input interactive-card cursor-text text-center"
                     value={nameInput}
                     maxLength={120}
                     onChange={(event) => setNameInput(event.target.value)}

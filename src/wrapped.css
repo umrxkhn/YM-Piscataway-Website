@@ -49,6 +49,7 @@
 .wrapped-enter > *:nth-child(4) { animation-delay: 240ms; }
 .wrapped-enter > *:nth-child(5) { animation-delay: 320ms; }
 .wrapped-enter > *:nth-child(6) { animation-delay: 400ms; }
+.wrapped-enter > .wrapped-unlock-card { animation-fill-mode: backwards; }
 
 .wrapped-button {
   display: inline-flex;
@@ -90,12 +91,12 @@
   color: hsl(var(--wrapped-foreground));
   padding: 0.8rem 1.2rem;
   outline: none;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .wrapped-input:focus {
   border-color: hsl(var(--wrapped-gold));
-  box-shadow: 0 0 0 3px hsl(var(--wrapped-gold) / 0.14);
+  box-shadow: 0 0 0 3px hsl(var(--wrapped-gold) / 0.14), 0 0 20px 2px hsl(var(--wrapped-gold) / 0.2);
 }
 
 .wrapped-input::placeholder { color: hsl(var(--wrapped-muted) / 0.7); }
