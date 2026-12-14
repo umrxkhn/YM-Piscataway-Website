@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Wrapped photos are publicly viewable" ON storage.objects;

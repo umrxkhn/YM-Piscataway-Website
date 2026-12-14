@@ -36,6 +36,13 @@
       "when": 1797289163258,
       "tag": "0004_retire_newsletter_signup",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797290594217,
+      "tag": "0005_restrict_wrapped_photo_downloads",
+      "breakpoints": true
     }
   ]
 }

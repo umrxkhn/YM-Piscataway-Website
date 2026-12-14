@@ -17,4 +17,5 @@
 - [ ] Load the real statistics, attendance and photos when the owner sends them
 - [x] Switch personal Wrapped to name lookup and match the homepage theme
 - [x] Add gold highlight without bounce to the personal Wrapped card and name field
+- [x] Restrict Wrapped photo downloads to images used in published slides
 - [ ] Try a real brother's personal Wrapped once attendance is uploaded

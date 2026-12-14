@@ -34,7 +34,9 @@ export async function resolveWrappedSlides(slides: WrappedSlide[]): Promise<Reso
   return Promise.all(slides.map(async (slide) => {
     if (slide.image_url) {
       if (/^https?:\/\//.test(slide.image_url)) return { ...slide, resolvedImageUrl: slide.image_url };
-      const { data, error } = await supabase.storage.from("wrapped-photos").createSignedUrl(slide.image_url, 60 * 60);
+      const { data, error } = await supabase.functions.invoke("get-wrapped-photo-url", {
+        body: { path: slide.image_url },
+      });
       if (!error && data?.signedUrl) return { ...slide, resolvedImageUrl: data.signedUrl };
     }
     if (slide.image_key && wrappedPhotoMap[slide.image_key]) {
