@@ -17,7 +17,7 @@ const paymentMethods = [
 
 const Donate = () => {
   return (
-    <section id="donate" className="py-12 px-4 bg-muted/30">
+    <section id="donate" className="py-12 px-4 bg-background">
       <div className="container mx-auto max-w-5xl text-center">
         <h2 className="font-heading text-4xl md:text-5xl font-bold text-gold-gradient mb-3">
           Donate
