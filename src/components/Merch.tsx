@@ -19,7 +19,7 @@ const Merch = () => {
             <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
               From Friday nights to everyday life, a new way to carry the brotherhood with you
             </p>
-            <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-primary/50 bg-primary/10 px-5 py-2 text-sm font-medium text-primary">
+            <p className="interactive-card mt-6 inline-flex items-center gap-2.5 rounded-full border border-primary/50 bg-primary/10 px-5 py-2 text-sm font-medium text-primary hover:bg-primary/20 motion-reduce:transform-none motion-reduce:transition-none">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
               Coming Soon
             </p>

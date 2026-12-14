@@ -110,11 +110,6 @@ const Wrapped = () => {
             {!wrapped.isLoading && !settings.published && (
               <p className="text-sm text-[hsl(var(--wrapped-muted))]">Piscataway Wrapped is coming soon</p>
             )}
-            {settings.published && settings.sample_data && (
-              <p className="rounded-full border border-[hsl(var(--wrapped-gold)/0.4)] px-3 py-1 text-xs font-semibold text-[hsl(var(--wrapped-gold))]">
-                Showing sample data until real statistics are uploaded
-              </p>
-            )}
           </div>
 
           <section className="wrapped-unlock-card mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">

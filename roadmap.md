@@ -10,6 +10,8 @@
 
 ## Wrapped
 
+- [x] Add bounce and gold highlight to the Coming Soon merch bubble
+- [x] Remove the selected sample-data notice from the Wrapped landing page
 - [x] Build the public Wrapped landing page and cinematic chapter slideshow
 - [x] Add verified personal Wrapped, twin reveal, and story sharing
 - [x] Add private Wrapped data, administrator roles, and photo storage
