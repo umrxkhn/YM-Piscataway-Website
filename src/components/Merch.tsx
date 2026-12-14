@@ -14,7 +14,7 @@ const Merch = () => {
               From Friday nights to everyday life, a new way to carry the brotherhood with you
             </p>
             <p className="mt-5 text-sm font-medium text-primary">
-              Coming soon
+              Coming Soon
             </p>
           </div>
         </div>
