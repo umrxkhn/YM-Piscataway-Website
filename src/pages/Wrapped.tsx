@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Play, Share2 } from "lucide-react";
 import { toast } from "sonner";
-import ymLogo from "@/assets/ym-logo.png";
+import heroCollage from "@/assets/hero-collage.jpg";
+import heroCollageMobile from "@/assets/hero-collage-mobile.png";
 import WrappedPlayer from "@/components/wrapped/WrappedPlayer";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveWrappedSlides } from "@/lib/wrapped-assets";
@@ -86,29 +87,26 @@ const Wrapped = () => {
     setNameInput("");
   };
 
-  const titleWords = settings.title.split(" ");
+  const titleWords = settings.title.split(" ").filter((word) => !/^\d{4}$/.test(word));
+  const titleMain = titleWords[0];
+  const titleRest = titleWords.slice(1).join(" ");
 
   return (
     <div className="wrapped-root">
       <main className="wrapped-landing flex items-center justify-center px-5 py-12">
-        <div className="wrapped-orbit -left-[22vw] -top-[26vw]" aria-hidden="true" />
-        <div className="wrapped-orbit -bottom-[30vw] -right-[24vw]" style={{ animationDirection: "reverse" }} aria-hidden="true" />
+        <img src={heroCollageMobile} alt="" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />
+        <img src={heroCollage} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" width={1920} height={1080} />
+        <div className="absolute inset-0 bg-background/75" />
 
-        <div className="wrapped-enter relative z-10 flex w-full max-w-xl flex-col items-center text-center">
-          <img src={ymLogo} alt="YM Piscataway" className="h-20 w-20 rounded-full object-cover" width={80} height={80} />
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.32em] text-[hsl(var(--wrapped-muted))]">
-            Young Muslims · Piscataway
-          </p>
-          <h1 className="wrapped-display mt-5 whitespace-nowrap text-[clamp(2.6rem,11.5vw,6.5rem)]">
-            {titleWords.map((word) => (
-              <span key={word} className={`block ${/^\d{4}$/.test(word) ? "" : "text-gold-gradient"}`}>
-                {word}
-              </span>
-            ))}
+        <div className="wrapped-enter relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
+          <h1 className="font-heading font-normal uppercase text-gold-gradient">
+            <span className="block text-5xl leading-tight tracking-tight sm:text-7xl md:text-8xl">{titleMain}</span>
+            {titleRest && <span className="mt-1 block text-3xl tracking-wide sm:text-5xl md:text-6xl">{titleRest}</span>}
           </h1>
-          <p className="font-script mt-5 max-w-lg text-2xl sm:text-3xl font-light text-[hsl(var(--wrapped-foreground)/0.8)]">{settings.subtitle}</p>
+          <p className="font-script mt-4 max-w-2xl text-2xl font-light text-foreground/80 sm:text-3xl md:text-4xl">{settings.subtitle}</p>
+          <p className="font-heading mt-4 text-base font-normal tracking-[0.3em] text-primary sm:text-lg md:text-xl">{settings.year}</p>
 
-          <div className="mt-8 flex flex-col items-center gap-3">
+          <div className="mt-6 flex flex-col items-center gap-3">
             <button type="button" className="wrapped-button" disabled={!canPlay} onClick={() => setMode("chapter")}>
               <Play size={18} fill="currentColor" /> Play Piscataway Wrapped
             </button>
@@ -122,7 +120,7 @@ const Wrapped = () => {
             )}
           </div>
 
-          <section className="mt-9 w-full rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-left sm:p-6">
+          <section className="mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-left sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
             {!name && (
@@ -174,7 +172,6 @@ const Wrapped = () => {
             )}
           </section>
 
-          <p className="mt-6 text-xs text-[hsl(var(--wrapped-muted))]">{settings.year} Year in Review</p>
         </div>
       </main>
 
