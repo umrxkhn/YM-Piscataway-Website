@@ -117,18 +117,18 @@ const Wrapped = () => {
             )}
           </div>
 
-          <section className="mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-left sm:p-6">
+          <section className="mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
             {!name && (
               <>
-                <form onSubmit={unlock} className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <form onSubmit={unlock} className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <input
                     type="text"
-                    aria-label="Your full name"
-                    placeholder="Your full name"
+                    aria-label="Your Full Name"
+                    placeholder="Your Full Name"
                     autoComplete="name"
-                    className="wrapped-input"
+                    className="wrapped-input text-center"
                     value={nameInput}
                     maxLength={120}
                     onChange={(event) => setNameInput(event.target.value)}
@@ -162,7 +162,7 @@ const Wrapped = () => {
                     </button>
                   </>
                 )}
-                <button type="button" className="mt-4 block text-xs text-[hsl(var(--wrapped-muted))] underline underline-offset-4" onClick={reset}>
+                <button type="button" className="mx-auto mt-4 block text-xs text-[hsl(var(--wrapped-muted))] underline underline-offset-4" onClick={reset}>
                   Try a different name
                 </button>
               </div>
