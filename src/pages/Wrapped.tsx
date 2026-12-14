@@ -106,7 +106,7 @@ const Wrapped = () => {
               </span>
             ))}
           </h1>
-          <p className="font-heading mt-5 max-w-md text-xl sm:text-2xl italic text-[hsl(var(--wrapped-foreground)/0.8)]">{settings.subtitle}</p>
+          <p className="font-script mt-5 max-w-lg text-2xl sm:text-3xl font-light text-[hsl(var(--wrapped-foreground)/0.8)]">{settings.subtitle}</p>
 
           <div className="mt-8 flex flex-col items-center gap-3">
             <button type="button" className="wrapped-button" disabled={!canPlay} onClick={() => setMode("chapter")}>
