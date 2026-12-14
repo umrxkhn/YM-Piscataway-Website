@@ -16,5 +16,5 @@
 - [x] Test calculations, security-sensitive flows, mobile controls, and production build
 - [ ] Load the real statistics, attendance and photos when the owner sends them
 - [x] Switch personal Wrapped to name lookup and match the homepage theme
-- [x] Add bounce and gold highlight to the personal Wrapped card, with highlight only on the name field
+- [x] Add gold highlight without bounce to the personal Wrapped card and name field
 - [ ] Try a real brother's personal Wrapped once attendance is uploaded
