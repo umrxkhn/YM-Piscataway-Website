@@ -87,10 +87,6 @@ const Wrapped = () => {
     setNameInput("");
   };
 
-  const titleWords = settings.title.split(" ").filter((word) => !/^\d{4}$/.test(word));
-  const titleMain = titleWords[0];
-  const titleRest = titleWords.slice(1).join(" ");
-
   return (
     <div className="wrapped-root">
       <main className="wrapped-landing flex items-center justify-center px-5 py-12">
@@ -100,8 +96,8 @@ const Wrapped = () => {
 
         <div className="wrapped-enter relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
           <h1 className="font-heading font-normal uppercase text-gold-gradient">
-            <span className="block text-5xl leading-tight tracking-tight sm:text-7xl md:text-8xl">{titleMain}</span>
-            {titleRest && <span className="mt-1 block text-3xl tracking-wide sm:text-5xl md:text-6xl">{titleRest}</span>}
+            <span className="block text-5xl leading-tight tracking-tight sm:text-7xl md:text-8xl">YOUNG MUSLIMS</span>
+            <span className="mt-1 block text-3xl tracking-wide sm:text-5xl md:text-6xl">PISCATAWAY</span>
           </h1>
           <p className="font-script mt-4 max-w-2xl text-2xl font-light text-foreground/80 sm:text-3xl md:text-4xl">{settings.subtitle}</p>
           <p className="font-heading mt-4 text-base font-normal tracking-[0.3em] text-primary sm:text-lg md:text-xl">{settings.year}</p>
