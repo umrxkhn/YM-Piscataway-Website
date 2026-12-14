@@ -256,25 +256,6 @@
 
 .wrapped-icon-button:hover { border-color: hsl(var(--wrapped-gold)); transform: scale(1.05); }
 
-.wrapped-admin-field {
-  width: 100%;
-  border: 1px solid hsl(var(--wrapped-foreground) / 0.15);
-  border-radius: 0.75rem;
-  background: hsl(var(--wrapped-foreground) / 0.045);
-  color: hsl(var(--wrapped-foreground));
-  padding: 0.75rem 0.9rem;
-  outline: none;
-}
-
-.wrapped-admin-field:focus { border-color: hsl(var(--wrapped-gold)); }
-.wrapped-admin-field option { background: hsl(var(--wrapped-background)); color: hsl(var(--wrapped-foreground)); }
-
-.wrapped-admin-panel {
-  border: 1px solid hsl(var(--wrapped-foreground) / 0.12);
-  border-radius: 1rem;
-  background: hsl(var(--wrapped-foreground) / 0.035);
-}
-
 @keyframes wrapped-rise {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
