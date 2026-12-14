@@ -138,7 +138,7 @@ const Wrapped = () => {
                   </button>
                 </form>
                 <p className="mt-4 text-xs leading-relaxed text-[hsl(var(--wrapped-muted))]">
-                  Enter your first and last name the way you signed in at YM Piscataway
+                  Enter your first and last name the way your recognized at YM
                 </p>
               </>
             )}
