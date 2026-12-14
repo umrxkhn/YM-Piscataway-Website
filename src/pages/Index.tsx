@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Programs from "@/components/Programs";
 import StayConnected from "@/components/StayConnected";
-import Newsletter from "@/components/Newsletter";
+import Merch from "@/components/Merch";
 import Donate from "@/components/Donate";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -17,7 +17,7 @@ const Index = () => {
       <Programs />
       <StayConnected />
       <Donate />
-      <Newsletter />
+      <Merch />
       <Contact />
       <Footer />
     </div>

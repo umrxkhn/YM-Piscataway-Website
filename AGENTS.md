@@ -5,3 +5,4 @@
 - Keep administrator authorization in `public.user_roles` and check it through `public.has_role`; never trust client-provided role claims.
 - Generate Instagram Story summaries with the browser Canvas API so sharing works without another backend service.
 - No admin UI for Wrapped: the owner sends statistics, attendance and photos in chat and the agent loads them into the Wrapped tables.
+- Keep Merch as a static homepage section without newsletter signup or email functions, because the owner retired the newsletter.
