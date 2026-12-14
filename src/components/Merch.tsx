@@ -1,6 +1,6 @@
 const Merch = () => {
   return (
-    <section id="merch" className="bg-background py-12">
+    <section id="merch" className="bg-muted/30 py-12">
       <div className="container mx-auto px-4">
         <div className="interactive-card relative mx-auto max-w-2xl overflow-hidden rounded-xl border border-primary/50 bg-transparent px-6 py-10 text-center sm:px-10">
           <div aria-hidden="true" className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
