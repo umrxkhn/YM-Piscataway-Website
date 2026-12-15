@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Instagram } from "lucide-react";
 import heroCollage from "@/assets/hero-collage.jpg";
 import heroCollageMobile from "@/assets/hero-collage-mobile.png";
-import ymLogo from "@/assets/ym-logo.png";
 
 const Merch = () => {
   useEffect(() => {
@@ -16,16 +15,7 @@ const Merch = () => {
 
   return (
     <div className="flex min-h-[100svh] flex-col bg-background">
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-border bg-background">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-          <Link to="/" className="flex items-center gap-3 transition-all duration-200 hover:scale-105">
-            <img src={ymLogo} alt="" className="h-10 w-10 rounded-full object-cover" />
-            <span className="font-heading text-xl font-bold tracking-wider text-primary">YM Piscataway</span>
-          </Link>
-        </div>
-      </nav>
-
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 pb-16 pt-28">
+      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-12">
         <img src={heroCollageMobile} alt="" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />
         <img src={heroCollage} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" width={1920} height={1080} />
         <div className="absolute inset-0 bg-background/80" />
