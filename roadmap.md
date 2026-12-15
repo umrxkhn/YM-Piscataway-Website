@@ -10,6 +10,8 @@
 
 ## Wrapped
 
+- [x] Remove the Merch page completely and confirm no Merch entry in the dropdown
+
 - [x] Fill the phone screen edge to edge with the Wrapped and Merch backgrounds
 
 - [x] Keep the Wrapped name field highlighted yellow even before focusing it
