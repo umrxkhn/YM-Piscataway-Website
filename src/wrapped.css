@@ -555,3 +555,53 @@
 }
 @keyframes wrapped-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
 @keyframes wrapped-ring { from { stroke-dasharray: 0 100; } }
+
+/* Reserve room for controls; keep mobile charts proportional to the visible height. */
+@media (max-width: 640px) {
+  .wrapped-scene-content { padding: max(100px, calc(env(safe-area-inset-top) + 88px)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  .wrapped-scene-copy--chart { gap: clamp(12px, 2dvh, 20px); }
+  .wrapped-scene-copy > .min-w-0 > p:first-child { font-size: 10px; letter-spacing: 0.2em; }
+  .wrapped-scene-number, .wrapped-scene-copy--chart .wrapped-scene-number { font-size: clamp(60px, 10dvh, 84px); margin-top: 10px; }
+  .wrapped-scene-number.wrapped-scene-number--long, .wrapped-scene-copy--chart .wrapped-scene-number.wrapped-scene-number--long { font-size: clamp(42px, 7.5dvh, 64px); white-space: nowrap; }
+  .wrapped-scene-title { font-size: clamp(30px, 5dvh, 42px); overflow-wrap: anywhere; }
+  .wrapped-scene-copy--chart .wrapped-scene-title { font-size: clamp(26px, 4.2dvh, 34px); }
+  .wrapped-scene-copy--chart:has(.wrapped-bars--dense) .wrapped-scene-title { font-size: clamp(25px, 4dvh, 32px); }
+  .wrapped-scene-copy .wrapped-display { font-size: clamp(25px, 4.2dvh, 34px); margin-top: 12px; }
+  .wrapped-scene-copy p.mt-4:not(.wrapped-scene-number), .wrapped-scene-copy p.mt-5, .wrapped-scene-copy p.mt-6 { font-size: 15px; line-height: 1.45; margin-top: 10px; }
+  .wrapped-chart { padding: 14px; border-radius: 18px; }
+  .wrapped-chart-heading { font-size: 10px; margin-bottom: 12px; letter-spacing: 0.18em; }
+  .wrapped-pie { gap: 12px; }
+  .wrapped-pie-figure { width: clamp(110px, 18dvh, 150px); }
+  .wrapped-pie-legend { font-size: 12px; gap: 6px; }
+  .wrapped-pie-center { font-size: 22px; }
+  .wrapped-bars { gap: 8px; }
+  .wrapped-bar-row { gap: 8px; }
+  .wrapped-bar-row .truncate { font-size: 12px; }
+  .wrapped-bar-row .truncate, .wrapped-bar-value { line-height: 18px; }
+  .wrapped-bar-value { font-size: 15px; }
+  .wrapped-bar-track { margin-top: 3px; height: 3px; }
+  .wrapped-bars--dense { gap: 4px; }
+  .wrapped-bars--dense .wrapped-bar-rank { width: 19px; height: 19px; }
+  .wrapped-bars--dense .wrapped-bar-row .truncate { font-size: 12px; }
+  .wrapped-bars--dense .wrapped-bar-value { font-size: 14px; }
+  .wrapped-tile { padding: 12px 8px; }
+  .wrapped-tile-value { font-size: clamp(24px, 4dvh, 32px); }
+  .wrapped-tile-label { font-size: 10px; letter-spacing: 0.06em; }
+  .wrapped-columns { height: clamp(90px, 17dvh, 130px); }
+  .wrapped-dots { max-width: 240px; gap: 6px; }
+  .wrapped-ring { width: clamp(120px, 20dvh, 160px); }
+  .wrapped-chips { gap: 6px; }
+  .wrapped-chip { padding: 5px 9px; font-size: 12px; }
+  .wrapped-twin-stage { margin-top: 20px; }
+  .wrapped-scene-copy .mt-8 { margin-top: 20px; }
+}
+
+@media (max-width: 640px) and (max-height: 700px) {
+  .wrapped-scene-copy--chart { gap: 12px; }
+  .wrapped-scene-copy--chart .wrapped-scene-title { font-size: 25px; }
+  .wrapped-scene-copy p.mt-4:not(.wrapped-scene-number), .wrapped-scene-copy p.mt-6 { font-size: 14px; }
+  .wrapped-bars { gap: 6px; }
+  .wrapped-bars--dense { gap: 3px; }
+  .wrapped-pie-figure { width: 110px; }
+  .wrapped-tile { padding: 10px 6px; }
+}
