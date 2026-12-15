@@ -91,6 +91,31 @@ describe("personal Wrapped scenes", () => {
     expect(second?.title).toBe("Top 1.2%");
   });
 
+  it("shows a brother his place with the brothers above and below, even in the bottom half", () => {
+    const ranking_neighbors = [
+      { name: "Adam Syed", nights: 12, rank: 100, is_self: false },
+      { name: "Ali Khan", nights: 11, rank: 104, is_self: true },
+      { name: "Bilal Noor", nights: 11, rank: 104, is_self: false },
+    ];
+    const ranking = personalToScenes({ ...base, nn_attended: 11, attendance_percentile: 60, ranking_neighbors }).find((scene) => scene.id === "p-ranking");
+    expect(ranking?.title).toBe("#104 of 172");
+    expect(ranking?.chart?.items).toEqual([
+      { label: "Adam Syed", value: 12, rank: 100 },
+      { label: "You", value: 11, rank: 104 },
+      { label: "Bilal Noor", value: 11, rank: 104 },
+    ]);
+    expect(ranking?.chart?.active).toBe("You");
+  });
+
+  it("shows the attendance twin as the closest total, never as overlapping nights", () => {
+    const twin = personalToScenes({ ...base, attendance_twin: "Bilal Noor", attendance_twin_nights: 29 }).find((scene) => scene.id === "p-attendance-twin");
+    expect(twin?.twinName).toBe("Bilal Noor");
+    expect(twin?.description).toBe("You came to 30 nights, he came to 29, the closest to you of any brother");
+    expect(twin?.description).not.toContain("overlap");
+    const same = personalToScenes({ ...base, attendance_twin: "Bilal Noor", attendance_twin_nights: 30 }).find((scene) => scene.id === "p-attendance-twin");
+    expect(same?.description).toBe("You both came to 30 nights this year");
+  });
+
   it("compares a brother with the average only when he is above it", () => {
     const ids = (nn_attended: number) => personalToScenes({ ...base, nn_attended, roster_average: 14.5 }).map((scene) => scene.id);
     expect(ids(30)).toContain("p-compare");

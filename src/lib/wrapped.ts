@@ -34,7 +34,13 @@ export type PersonalWrapped = {
   personality_description?: string | null;
   brotherhood_twin?: string | null;
   twin_score?: number | null;
+  ranking_neighbors?: RankingNeighbor[];
+  attendance_twin?: string | null;
+  attendance_twin_nights?: number | null;
 };
+
+// One row of a brother's personal ranking: himself or a brother ranked right beside him
+export type RankingNeighbor = { name: string; nights: number; rank: number; is_self: boolean };
 
 export const defaultWrappedSettings: WrappedSettings = {
   id: "piscataway-2026",

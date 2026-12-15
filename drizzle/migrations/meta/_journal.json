@@ -85,6 +85,27 @@
       "when": 1797296959068,
       "tag": "0011_wrapped_personal_hours",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797298293044,
+      "tag": "0012_wrapped_personal_ranking_neighbors",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797298319103,
+      "tag": "0013_wrapped_personal_ranking_full_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797298362491,
+      "tag": "0014_wrapped_personal_attendance_twin",
+      "breakpoints": true
     }
   ]
 }

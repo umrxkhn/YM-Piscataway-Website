@@ -125,6 +125,26 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
       chart: data.live_rank && data.roster_size ? { type: "tiles", heading: "Your standing", items: [{ label: "Your place", display: `#${data.live_rank}` }, { label: "Brothers this year", display: String(data.roster_size) }] } : undefined,
     });
   }
+  const neighbors = data.ranking_neighbors ?? [];
+  const self = neighbors.find((row) => row.is_self);
+  // Every brother sees his place with the three brothers above and below him (owner's choice)
+  if (self && neighbors.length > 1) {
+    scenes.push({
+      id: "p-ranking",
+      kind: "text",
+      accent: "gold",
+      eyebrow: "Where you stand",
+      title: `#${self.rank}${data.roster_size ? ` of ${data.roster_size}` : ""}`,
+      description: "Your place in attendance, with the brothers right around you",
+      chart: {
+        type: "bars",
+        heading: "Nights attended",
+        ranked: true,
+        active: "You",
+        items: neighbors.map((row) => ({ label: row.is_self ? "You" : row.name, value: row.nights, rank: row.rank })),
+      },
+    });
+  }
   if (showsComparison(data)) {
     scenes.push({ id: "p-compare", kind: "text", accent: "gold", eyebrow: "You and the chapter", title: "Above the average", description: `The average brother came to ${data.roster_average} nights this year`, chart: { type: "bars", heading: "Nights attended", items: [{ label: "You", value: data.nn_attended ?? 0 }, { label: "Average brother", value: data.roster_average ?? 0 }] } });
   }
@@ -143,6 +163,23 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
   }
   if (data.brotherhood_twin) {
     scenes.push({ id: "p-twin", kind: "twin", accent: "violet", eyebrow: "The reveal", title: "Who is YOUR Brotherhood Twin?", description: `${Math.round((data.twin_score ?? 0) * 100)}% of your nights overlapped`, twinName: data.brotherhood_twin, durationMs: 11000 });
+  }
+  // Only yearly totals exist, so the twin is the brother with the closest total, and the slide says exactly that
+  if (data.attendance_twin && data.attendance_twin_nights != null) {
+    const mine = data.nn_attended ?? 0;
+    const same = data.attendance_twin_nights === mine;
+    scenes.push({
+      id: "p-attendance-twin",
+      kind: "twin",
+      accent: "violet",
+      eyebrow: "The reveal",
+      title: "Who is your attendance twin?",
+      description: same
+        ? `You both came to ${mine} ${mine === 1 ? "night" : "nights"} this year`
+        : `You came to ${mine} ${mine === 1 ? "night" : "nights"}, he came to ${data.attendance_twin_nights}, the closest to you of any brother`,
+      twinName: data.attendance_twin,
+      durationMs: 11000,
+    });
   }
   scenes.push({ id: "p-closing", kind: "closing", accent: "gold", eyebrow: "Looking ahead", title: "See you in 2027", description: "More Fridays, more growth, more brotherhood, InshaAllah" });
 

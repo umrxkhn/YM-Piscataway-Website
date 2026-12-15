@@ -15,7 +15,7 @@ const WrappedChart = ({ chart }: { chart: SceneChart }) => {
       {chart.type === "bars" && (
         <ol className={`wrapped-bars ${items.length > 7 ? "wrapped-bars--dense" : ""}`}>
           {items.map((item, index) => (
-            <li key={item.label} className={`wrapped-bar-row ${index === 0 ? "wrapped-bar-row--lead" : ""}`}>
+            <li key={`${item.label}-${index}`} className={`wrapped-bar-row ${(chart.active ? item.label === chart.active : index === 0) ? "wrapped-bar-row--lead" : ""}`}>
               {chart.ranked && <span className="wrapped-bar-rank">{item.rank ?? index + 1}</span>}
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-3">

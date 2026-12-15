@@ -142,7 +142,7 @@ export async function createPersonalStoryBlob(data: PersonalWrapped) {
 
   context.fillStyle = muted;
   context.font = '400 28px "Computer Modern Serif", serif';
-  const footer = data.brotherhood_twin ? `Brotherhood twin: ${data.brotherhood_twin}` : "Every Friday, every halaqah, every memory";
+  const footer = data.attendance_twin ? `Attendance twin: ${data.attendance_twin}` : "Every Friday, every halaqah, every memory";
   context.fillText(footer, 540, 1780);
   context.fillStyle = foreground;
   context.font = '400 25px "Computer Modern Serif", serif';

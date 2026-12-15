@@ -37,3 +37,6 @@
 - [x] Reorder the chapter slides so they flow, add pie charts, and apply the owner's slide edits (Retreat wording, halaqah and calendar removals, money rankings, 250,000 yearly views)
 - [x] Remove the milestones slide and show the first-place brother as #1 in his personal Wrapped
 - [x] Return to an empty name field after closing a personal Wrapped, and show a clearer message when a name is not found
+- [x] Add a personal ranking slide showing the three brothers above and below, with full names, for every brother
+- [x] Add an attendance twin slide: the brother whose nights attended are closest to yours
+- [x] Remove the merch section from the homepage and build a separate /merch Coming soon page that matches the homepage look
