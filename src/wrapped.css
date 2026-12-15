@@ -352,26 +352,16 @@
 .wrapped-twin-reveal { animation: wrapped-twin-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
 
 .wrapped-twin-card {
-  width: min(100%, 560px);
+  width: min(100%, 640px);
   margin-inline: auto;
-  padding: clamp(20px, 3dvh, 40px) clamp(20px, 5vw, 44px);
-  border: 1px solid hsl(var(--wrapped-gold) / 0.6);
-  border-radius: 28px;
-  background: radial-gradient(ellipse at 50% 0%, hsl(var(--wrapped-gold) / 0.15), transparent 65%), hsl(var(--wrapped-background) / 0.85);
-  box-shadow: 0 0 60px hsl(var(--wrapped-gold) / 0.12), inset 0 0 0 6px hsl(var(--wrapped-gold) / 0.035);
+  padding: clamp(24px, 5dvh, 56px) 12px;
 }
-.wrapped-twin-edition, .wrapped-twin-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: hsl(var(--wrapped-muted)); }
-.wrapped-twin-edition { color: hsl(var(--wrapped-gold)); }
-.wrapped-twin-emblem { display: flex; justify-content: center; margin: clamp(18px, 3dvh, 30px) 0; }
-.wrapped-twin-emblem span { display: grid; place-items: center; width: clamp(64px, 10dvh, 94px); aspect-ratio: 1; border-radius: 50%; border: 1px solid hsl(var(--wrapped-gold) / 0.75); background: hsl(var(--wrapped-gold) / 0.08); font-family: "Computer Modern Serif", serif; font-size: clamp(24px, 4dvh, 36px); color: hsl(var(--wrapped-gold)); }
-.wrapped-twin-emblem span + span { margin-left: -14px; }
+.wrapped-twin-edition { margin-top: clamp(30px, 5dvh, 56px); font-size: 9px; text-transform: uppercase; letter-spacing: 0.22em; color: hsl(var(--wrapped-muted)); }
 .wrapped-twin-self, .wrapped-twin-name { font-family: "Computer Modern Serif", serif; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; margin-top: 8px; }
-.wrapped-twin-self { font-size: clamp(22px, 4dvh, 34px); }
-.wrapped-twin-name { font-size: clamp(30px, 5.5dvh, 48px); color: hsl(var(--wrapped-gold)); }
-.wrapped-twin-link { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0; font-family: "Computer Modern Serif", serif; font-size: 24px; color: hsl(var(--wrapped-gold)); }
-.wrapped-twin-link span { width: 42px; height: 1px; background: hsl(var(--wrapped-gold) / 0.35); }
-.wrapped-twin-description { margin: 20px auto 0; max-width: 360px; font-size: clamp(14px, 2dvh, 17px); line-height: 1.5; color: hsl(var(--wrapped-foreground) / 0.8); }
-.wrapped-twin-signoff { margin-top: 22px; padding-top: 16px; border-top: 1px solid hsl(var(--wrapped-gold) / 0.2); font-size: 10px; text-transform: uppercase; letter-spacing: 0.13em; color: hsl(var(--wrapped-gold)); }
+.wrapped-twin-self { font-size: clamp(26px, 4.5dvh, 42px); color: hsl(var(--wrapped-foreground) / 0.9); }
+.wrapped-twin-name { font-size: clamp(38px, 7dvh, 64px); color: hsl(var(--wrapped-gold)); }
+.wrapped-twin-link { margin: clamp(16px, 3dvh, 28px) 0; font-family: "Computer Modern Serif", serif; font-size: 28px; color: hsl(var(--wrapped-gold) / 0.55); }
+.wrapped-twin-description { margin: clamp(26px, 4dvh, 40px) auto 0; max-width: 360px; font-size: clamp(14px, 2dvh, 17px); line-height: 1.6; color: hsl(var(--wrapped-foreground) / 0.65); }
 
 @keyframes wrapped-twin-out { to { opacity: 0; transform: scale(0.6); } }
 @keyframes wrapped-twin-in {

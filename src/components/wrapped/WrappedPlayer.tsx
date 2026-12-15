@@ -186,7 +186,7 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
           <div style={{ transform: `scale(${fit.scale})`, transformOrigin: "top center" }}>
           <div ref={copyRef} className={`wrapped-scene-copy ${scene.chart ? "wrapped-scene-copy--chart" : ""}`}>
             <div className="min-w-0">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-[hsl(var(--wrapped-muted))]">
+            <p className={`text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-[hsl(var(--wrapped-muted))] ${scene.kind === "twin" ? "hidden" : ""}`}>
               {scene.eyebrow}
             </p>
 
@@ -195,18 +195,11 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
                 <h2 className="wrapped-display mt-4 text-5xl sm:text-7xl">{scene.title}</h2>
                 <div className="wrapped-twin-stage">
                   <div className="wrapped-twin-reveal wrapped-twin-card" data-testid="wrapped-twin-card">
-                    <p className="wrapped-twin-edition">YM Piscataway · Wrapped 2026</p>
-                    <div className="wrapped-twin-emblem" aria-hidden="true">
-                      <span>{(scene.twinSelfName ?? "You").split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]).join("")}</span>
-                      <span>{(scene.twinName ?? "YM").split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]).join("")}</span>
-                    </div>
-                    <p className="wrapped-twin-label">You</p>
                     <p className="wrapped-twin-self">{scene.twinSelfName ?? "You"}</p>
-                    <div className="wrapped-twin-link" aria-hidden="true"><span /> & <span /></div>
-                    <p className="wrapped-twin-label">Your YM twin</p>
+                    <div className="wrapped-twin-link" aria-hidden="true">&</div>
                     <p className="wrapped-twin-name">{scene.twinName ?? "To be revealed"}</p>
                     <p className="wrapped-twin-description">{scene.description}</p>
-                    <p className="wrapped-twin-signoff">Two brothers. One brotherhood.</p>
+                    <p className="wrapped-twin-edition">YM Piscataway · Wrapped 2026</p>
                   </div>
                 </div>
               </>
