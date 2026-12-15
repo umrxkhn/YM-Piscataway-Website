@@ -65,7 +65,7 @@ describe("personal Wrapped scenes", () => {
 
   it("never shows hours, streak, activity, first night or twin when they were not recorded", () => {
     const ids = personalToScenes({ ...base, attendance_percentile: 14 }).map((scene) => scene.id);
-    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-personality", "p-closing"]);
+    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-personality", "p-thanks", "p-closing"]);
   });
 
   it("shows the hours slide with the hours it was given, 6 per night", () => {

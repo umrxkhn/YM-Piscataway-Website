@@ -11,7 +11,7 @@
 ## Wrapped
 
 - [x] Remove chapter slide 9, Brothers came 10 or more nights
-- [ ] Add one more personal Wrapped slide — waiting for the owner’s content choice
+- [x] Add one more personal Wrapped slide — a personal thank-you before See you in 2027
 
 - [x] Space out the Wrapped landing page and remove nonessential copy
 - [x] Remove the Merch page completely and confirm no Merch entry in the dropdown
