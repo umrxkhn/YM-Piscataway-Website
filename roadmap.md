@@ -10,6 +10,10 @@
 
 ## Wrapped
 
+- [x] Keep all slide text clear of the title bar on smaller screens
+- [x] Remove the question mark before the YM twin reveal
+- [x] Remove personal Wrapped sharing and download buttons, keeping See you in 2027
+
 - [x] Add a Back to home option on the Wrapped landing page
 - [x] Remove the mark before chapter views and rename personal slide 9 to Your YM twin with a quick reveal
 - [x] Add bounce and gold highlight to the Coming Soon merch bubble

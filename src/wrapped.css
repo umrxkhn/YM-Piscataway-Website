@@ -185,6 +185,8 @@
   animation: wrapped-scene-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.wrapped-scene-fit { width: 100%; flex-shrink: 0; }
+
 .wrapped-scene-number {
   font-family: "Computer Modern Serif", serif;
   font-size: clamp(6rem, 22vw, 16rem);

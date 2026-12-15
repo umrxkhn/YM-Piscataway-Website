@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Download, Play, Share2 } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
 import { toast } from "sonner";
 import heroCollage from "@/assets/hero-collage.jpg";
 import heroCollageMobile from "@/assets/hero-collage-mobile.png";
@@ -9,7 +9,6 @@ import WrappedPlayer from "@/components/wrapped/WrappedPlayer";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveWrappedSlides } from "@/lib/wrapped-assets";
 import { personalToScenes, slidesToScenes } from "@/lib/wrapped-scenes";
-import { sharePersonalStory } from "@/lib/wrapped-story";
 import { defaultWrappedSettings, fallbackWrappedSlides, type PersonalWrapped } from "@/lib/wrapped";
 import "@/wrapped.css";
 
@@ -54,31 +53,9 @@ const Wrapped = () => {
   const chapterScenes = useMemo(() => slidesToScenes(wrapped.data?.slides ?? []), [wrapped.data]);
   const canPlay = settings.published && chapterScenes.length > 0;
 
-  const story = async (action: "share" | "download") => {
-    if (!personal.data) return;
-    try {
-      const result = await sharePersonalStory(personal.data, action);
-      if (result === "downloaded") toast("Your Story image was saved");
-    } catch (error) {
-      if ((error as Error).name !== "AbortError") toast("Could not create your Story image, please try again");
-    }
-  };
-
   const personalScenes = useMemo(() => {
     if (!personal.data?.found) return [];
-    const scenes = personalToScenes(personal.data);
-    scenes[scenes.length - 1].footer = (
-      <div className="flex flex-wrap justify-center gap-3">
-        <button type="button" className="wrapped-button" onClick={() => story("share")}>
-          <Share2 size={18} /> Share to Story
-        </button>
-        <button type="button" className="wrapped-button wrapped-button--ghost" onClick={() => story("download")}>
-          <Download size={18} /> Download image
-        </button>
-      </div>
-    );
-    return scenes;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return personalToScenes(personal.data);
   }, [personal.data]);
 
   const unlock = (event: React.FormEvent) => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 import WrappedChart from "@/components/wrapped/WrappedChart";
 import { collagePhotos } from "@/lib/wrapped-assets";
@@ -54,6 +54,31 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const scene = scenes[clampStoryIndex(index, scenes.length)];
   const sceneDuration = scene?.durationMs ?? durationMs;
+  const headerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState({ top: 100, height: 0, scale: 1 });
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const content = contentRef.current;
+    const copy = copyRef.current;
+    if (!header || !content || !copy) return;
+    const measure = () => {
+      const top = header.offsetHeight + 20;
+      const bottom = parseFloat(getComputedStyle(content).paddingBottom);
+      const height = copy.offsetHeight;
+      const available = Math.max(1, content.clientHeight - top - bottom - 12);
+      const scale = Math.min(1, available / Math.max(1, height), copy.clientWidth / Math.max(1, copy.scrollWidth));
+      setFit((previous) => previous.top === top && previous.height === height && previous.scale === scale ? previous : { top, height, scale });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    observer.observe(content);
+    observer.observe(copy);
+    return () => observer.disconnect();
+  }, [scene?.id, runId]);
 
   const goTo = useCallback((next: number) => {
     setEnded(false);
@@ -156,8 +181,10 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
         <div className={`wrapped-shape ${accentClass}`} style={{ width: "48vmin", height: "48vmin", top: "-12vmin", right: "-10vmin" }} />
         <div className={`wrapped-shape ${accentClass}`} style={{ width: "26vmin", height: "26vmin", bottom: "8vmin", left: "-8vmin", animationDelay: "1.2s" }} />
 
-        <div className={`wrapped-scene-content ${scene.kind === "closing" || scene.kind === "twin" ? "text-center" : ""} ${isPhoto || isCollage ? "!justify-end" : ""}`}>
-          <div className={`wrapped-scene-copy ${scene.chart ? "wrapped-scene-copy--chart" : ""}`}>
+        <div ref={contentRef} style={{ paddingTop: fit.top }} className={`wrapped-scene-content ${scene.kind === "closing" || scene.kind === "twin" ? "text-center" : ""} ${isPhoto || isCollage ? "!justify-end" : ""}`}>
+          <div className="wrapped-scene-fit" style={{ height: fit.height ? fit.height * fit.scale : undefined }}>
+          <div style={{ transform: `scale(${fit.scale})`, transformOrigin: "top center" }}>
+          <div ref={copyRef} className={`wrapped-scene-copy ${scene.chart ? "wrapped-scene-copy--chart" : ""}`}>
             <div className="min-w-0">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-[hsl(var(--wrapped-muted))]">
               {scene.eyebrow}
@@ -167,7 +194,6 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
               <>
                 <h2 className="wrapped-display mt-4 text-5xl sm:text-7xl">{scene.title}</h2>
                 <div className="wrapped-twin-stage">
-                  <p className={`wrapped-scene-number wrapped-twin-wait ${accentClass}`} aria-hidden="true">?</p>
                   <div className="wrapped-twin-reveal">
                     <p className={`wrapped-scene-title ${accentClass}`}>{scene.twinName ?? "To be revealed"}</p>
                     <p className="mt-5 text-lg sm:text-2xl text-[hsl(var(--wrapped-foreground)/0.8)]">{scene.description}</p>
@@ -197,6 +223,8 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
             </div>
             {scene.chart && <WrappedChart chart={scene.chart} />}
           </div>
+          </div>
+          </div>
         </div>
       </div>
 
@@ -214,7 +242,7 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
         </button>
       )}
 
-      <div className="absolute inset-x-0 top-0 z-10 px-4 pt-[max(0.9rem,env(safe-area-inset-top))]">
+      <div ref={headerRef} className="absolute inset-x-0 top-0 z-10 px-4 pt-[max(0.9rem,env(safe-area-inset-top))]">
         <div className="flex gap-1" aria-hidden="true">
           {scenes.map((item, position) => (
             <div key={item.id} className="h-1 flex-1 overflow-hidden rounded-full bg-[hsl(var(--wrapped-foreground)/0.22)]">

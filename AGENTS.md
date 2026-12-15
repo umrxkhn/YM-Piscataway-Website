@@ -5,10 +5,10 @@
 - Personal Wrapped reads per-brother yearly totals from `wrapped_member_summaries` (admin-only RLS), because the owner supplies summaries without emails or per-event rows; the per-event tables stay unused until such data exists.
 - Load owner-supplied roster data straight into the database, never into migrations or repo files, because it holds minors' names.
 - Keep administrator authorization in `public.user_roles` and check it through `public.has_role`; never trust client-provided role claims.
-- Generate Instagram Story summaries with the browser Canvas API so sharing works without another backend service.
+- Personal Wrapped ends with See you in 2027 without sharing or download controls, because the owner wants a simple ending.
 - No admin UI for Wrapped: the owner sends statistics, attendance and photos in chat and the agent loads them into the Wrapped tables.
 - Merch is a static standalone `/merch` page without a header, footer, homepage section or newsletter functions, because the owner wants the same uninterrupted presentation as Wrapped.
 - Wrapped and Merch use the shared `standalone-landing` viewport-centered layout and short-screen spacing so their landing content fits without ordinary page scrolling.
-- Wrapped player mobile typography and charts use viewport-height sizing with reserved control space, so chapter and personal content stay readable on short phones.
+- Wrapped player measures its title bar and available content space, scaling only overflowing slide content, so both chapter and personal slides stay clear of controls on any screen size.
 - Personal Wrapped ranking neighbours and the attendance twin come from `get_personal_wrapped_by_name` using yearly totals only; the twin is the closest total, never described as overlapping nights.
 - Wrapped infographics are data, not code: a chapter slide's ranking or chart lives in the `wrapped_slides.chart` JSON column and is rendered by `WrappedChart`, so the owner's numbers change without a code change.
