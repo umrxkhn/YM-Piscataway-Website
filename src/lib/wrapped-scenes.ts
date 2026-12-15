@@ -100,7 +100,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
 
   const scenes: StoryScene[] = [
     { id: "p-intro", kind: "text", accent: "gold", eyebrow: `Your ${year}`, title: `${firstName}, this was your year`, description: "Every Friday you showed up became part of the story" },
-    { id: "p-nn", kind: "stat", accent: "gold", eyebrow: "You showed up", title: "Neighborhood Nights attended", description: data.nights_tracked ? `Out of ${data.nights_tracked} tracked nights this year` : "Each one a night of brotherhood", metric: data.nn_attended ?? 0, chart: data.nights_tracked ? { type: "dots", heading: "Your year, night by night", filled: data.nn_attended ?? 0, total: data.nights_tracked } : undefined },
+    { id: "p-nn", kind: "stat", accent: "gold", eyebrow: "You showed up", title: "Neighborhood Nights attended", description: data.nights_tracked ? `Out of ${data.nights_tracked} nights this year` : "Each one a night of brotherhood", metric: data.nn_attended ?? 0, chart: data.nights_tracked ? { type: "dots", heading: "Your year, night by night", filled: data.nn_attended ?? 0, total: data.nights_tracked } : undefined },
   ];
 
   if (data.attendance_percentage != null) {
@@ -118,7 +118,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
       eyebrow: "Attendance",
       title: standingTitle(data),
       description: perfect
-        ? `Perfect attendance, all ${data.nights_tracked} tracked nights, more than any other brother this year`
+        ? `Perfect attendance, all ${data.nights_tracked} nights, more than any other brother this year`
         : data.roster_size
           ? `Where you landed among all ${data.roster_size} brothers who came this year`
           : "Where you landed among every brother who attended this year",
