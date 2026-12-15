@@ -22,10 +22,6 @@ const Merch = () => {
             <img src={ymLogo} alt="" className="h-10 w-10 rounded-full object-cover" />
             <span className="font-heading text-xl font-bold tracking-wider text-primary">YM Piscataway</span>
           </Link>
-          <Link to="/" className="flex items-center gap-2 text-sm font-medium text-foreground/70 transition-colors hover:text-primary">
-            <ArrowLeft size={16} aria-hidden="true" />
-            Home
-          </Link>
         </div>
       </nav>
 
