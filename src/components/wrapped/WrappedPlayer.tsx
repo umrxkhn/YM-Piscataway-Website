@@ -157,7 +157,7 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(dx < 0 ? index + 1 : index - 1);
       }}
     >
-      <div key={`${scene.id}-${runId}`} className={`wrapped-scene wrapped-scene--${scene.accent}`}>
+      <div key={`${scene.id}-${runId}`} className={`wrapped-scene wrapped-scene--${scene.accent} ${scene.kind === "twin" ? "wrapped-scene--twin" : ""}`}>
         {isPhoto && (
           <>
             <img src={scene.image} alt="" className="wrapped-photo" />
@@ -192,12 +192,11 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
 
             {scene.kind === "twin" ? (
               <>
-                <h2 className="wrapped-display mt-4 text-5xl sm:text-7xl">{scene.title}</h2>
+                <h2 className="wrapped-display wrapped-twin-heading">{scene.title}</h2>
                 <div className="wrapped-twin-stage">
                   <div className="wrapped-twin-reveal wrapped-twin-card" data-testid="wrapped-twin-card">
-                    <p className="wrapped-twin-self">{scene.twinSelfName ?? "You"}</p>
-                    <div className="wrapped-twin-link" aria-hidden="true">&</div>
                     <p className="wrapped-twin-name">{scene.twinName ?? "To be revealed"}</p>
+                    <div className="wrapped-twin-rule" aria-hidden="true" />
                     <p className="wrapped-twin-description">{scene.description}</p>
                     <p className="wrapped-twin-edition">YM Piscataway · Wrapped 2026</p>
                   </div>

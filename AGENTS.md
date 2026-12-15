@@ -12,5 +12,5 @@
 - Wrapped uses fixed viewport-covering background layers with safe-area viewport support, so mobile backgrounds stay edge to edge as the browser height changes.
 - Wrapped player measures its title bar and available content space, scaling only overflowing slide content, so both chapter and personal slides stay clear of controls on any screen size.
 - Personal Wrapped ranking neighbours and the attendance twin come from `get_personal_wrapped_by_name` using yearly totals only; the twin is the closest total, never described as overlapping nights.
-- Render the attendance twin as a minimal typography-led layout with both names, the supplied comparison and a quiet edition label, so screenshots retain context without decorative cards or sharing controls.
+- Render the attendance twin with only the twin's name, large gold typography, the supplied comparison and a quiet edition label; omit the viewer's name and decorative cards to keep the reveal focused.
 - Wrapped infographics are data, not code: a chapter slide's ranking or chart lives in the `wrapped_slides.chart` JSON column and is rendered by `WrappedChart`, so the owner's numbers change without a code change.

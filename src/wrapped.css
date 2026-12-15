@@ -352,15 +352,17 @@
 .wrapped-twin-reveal { animation: wrapped-twin-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
 
 .wrapped-twin-card {
-  width: min(100%, 640px);
+  width: min(100%, 820px);
   margin-inline: auto;
-  padding: clamp(24px, 5dvh, 56px) 12px;
+  padding: clamp(22px, 4dvh, 48px) 8px 0;
 }
+.wrapped-scene--twin .wrapped-shape { display: none; }
+.wrapped-scene--twin::before { opacity: 0.15; }
+.wrapped-scene--twin { background: radial-gradient(ellipse at 50% 45%, hsl(var(--wrapped-gold) / 0.11), transparent 60%), hsl(var(--wrapped-background)); }
+.wrapped-scene-copy .wrapped-display.wrapped-twin-heading { font-family: Inter, sans-serif; font-size: clamp(12px, 1.8dvh, 16px); letter-spacing: 0.3em; line-height: 1.5; margin-top: 0; color: hsl(var(--wrapped-foreground) / 0.7); }
 .wrapped-twin-edition { margin-top: clamp(30px, 5dvh, 56px); font-size: 9px; text-transform: uppercase; letter-spacing: 0.22em; color: hsl(var(--wrapped-muted)); }
-.wrapped-twin-self, .wrapped-twin-name { font-family: "Computer Modern Serif", serif; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; margin-top: 8px; }
-.wrapped-twin-self { font-size: clamp(26px, 4.5dvh, 42px); color: hsl(var(--wrapped-foreground) / 0.9); }
-.wrapped-twin-name { font-size: clamp(38px, 7dvh, 64px); color: hsl(var(--wrapped-gold)); }
-.wrapped-twin-link { margin: clamp(16px, 3dvh, 28px) 0; font-family: "Computer Modern Serif", serif; font-size: 28px; color: hsl(var(--wrapped-gold) / 0.55); }
+.wrapped-twin-name { font-family: "Computer Modern Serif", serif; line-height: 0.98; text-wrap: balance; overflow-wrap: anywhere; text-transform: uppercase; letter-spacing: -0.035em; font-size: clamp(42px, 11vw, 104px); color: hsl(var(--wrapped-gold)); text-shadow: 0 0 40px hsl(var(--wrapped-gold) / 0.12); }
+.wrapped-twin-rule { width: 48px; height: 2px; margin: clamp(28px, 5dvh, 48px) auto 0; background: hsl(var(--wrapped-gold)); }
 .wrapped-twin-description { margin: clamp(26px, 4dvh, 40px) auto 0; max-width: 360px; font-size: clamp(14px, 2dvh, 17px); line-height: 1.6; color: hsl(var(--wrapped-foreground) / 0.65); }
 
 @keyframes wrapped-twin-out { to { opacity: 0; transform: scale(0.6); } }

@@ -10,6 +10,8 @@
 
 ## Wrapped
 
+- [x] Make the twin-only reveal stronger, remove the viewer's name and check screenshot layouts
+
 - [x] Simplify Your YM twin with clean names, gold typography and no decorative card, then check phone and desktop layouts
 
 - [x] Keep slide 5's age range on one line and verify screen sizes
