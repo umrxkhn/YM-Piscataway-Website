@@ -29,6 +29,30 @@
   background: hsl(var(--wrapped-background));
 }
 
+.wrapped-landing-content {
+  gap: clamp(1.5rem, 3.5vh, 2.25rem);
+}
+
+.wrapped-landing-title {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wrapped-landing-title-main {
+  font-size: clamp(2rem, 9vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.wrapped-landing-title-chapter {
+  font-size: clamp(1.55rem, 6.5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.wrapped-landing-title-event {
+  font-size: clamp(1.25rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
 .wrapped-scene::before {
   content: "";
   position: absolute;

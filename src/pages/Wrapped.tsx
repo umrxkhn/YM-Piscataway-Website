@@ -85,19 +85,17 @@ const Wrapped = () => {
         <img src={heroCollage} alt="" className="standalone-background hidden md:block" width={1920} height={1080} />
         <div className="fixed inset-0 bg-background/75" />
 
-        <div className="wrapped-enter relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
-          <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
+        <div className="wrapped-enter wrapped-landing-content relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
             <ArrowLeft size={16} aria-hidden="true" /> Back To Home
           </Link>
-          <h1 className="font-heading font-normal uppercase text-gold-gradient">
-            <span className="block text-5xl leading-tight tracking-tight sm:text-7xl md:text-8xl">YOUNG MUSLIMS</span>
-            <span className="mt-1 block text-3xl tracking-wide sm:text-5xl md:text-6xl">PISCATAWAY</span>
-            <span className="mt-2 block text-2xl tracking-wide sm:text-3xl md:text-4xl">WRAPPED</span>
+          <h1 className="wrapped-landing-title font-heading font-normal uppercase text-gold-gradient">
+            <span className="wrapped-landing-title-main block tracking-tight">YOUNG MUSLIMS</span>
+            <span className="wrapped-landing-title-chapter block tracking-wide">PISCATAWAY</span>
+            <span className="wrapped-landing-title-event block tracking-wide">WRAPPED {settings.year}</span>
           </h1>
-          <p className="font-script mt-4 max-w-2xl text-2xl font-light text-foreground/80 sm:text-3xl md:text-4xl">{settings.subtitle}</p>
-          <p className="font-heading mt-4 text-base font-normal tracking-[0.3em] text-primary sm:text-lg md:text-xl">{settings.year}</p>
 
-          <div className="mt-6 flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3">
             <button type="button" className="wrapped-button" disabled={!canPlay} onClick={() => setMode("chapter")}>
               <Play size={18} fill="currentColor" /> Play Piscataway Wrapped
             </button>
@@ -106,7 +104,7 @@ const Wrapped = () => {
             )}
           </div>
 
-          <section className="wrapped-unlock-card mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
+          <section className="wrapped-unlock-card w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
             <form onSubmit={unlock} className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">

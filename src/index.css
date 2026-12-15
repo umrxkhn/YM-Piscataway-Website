@@ -136,13 +136,4 @@ section {
 
 @media (max-height: 740px) {
   .standalone-landing { padding-top: 16px; padding-bottom: 16px; }
-  .wrapped-enter > * { margin-top: 12px; }
-  .wrapped-enter > a { margin-top: 0; margin-bottom: 12px; }
-  .wrapped-enter h1 > span:first-child { font-size: 36px; }
-  .wrapped-enter h1 > span:nth-child(2) { font-size: 26px; }
-  .wrapped-enter h1 > span:nth-child(3) { font-size: 22px; }
-  .wrapped-enter > .font-script { font-size: 20px; line-height: 1.3; }
-  .wrapped-enter .wrapped-unlock-card { padding: 16px; }
-  .wrapped-unlock-card form, .wrapped-unlock-card [aria-live] { margin-top: 12px; }
-  .wrapped-unlock-card form { gap: 8px; }
 }

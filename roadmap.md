@@ -10,6 +10,7 @@
 
 ## Wrapped
 
+- [x] Space out the Wrapped landing page and remove nonessential copy
 - [x] Remove the Merch page completely and confirm no Merch entry in the dropdown
 
 - [x] Fill the phone screen edge to edge with the Wrapped and Merch backgrounds
