@@ -78,6 +78,13 @@
       "when": 1797295431251,
       "tag": "0010_wrapped_remove_first_night_milestone",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797296959068,
+      "tag": "0011_wrapped_personal_hours",
+      "breakpoints": true
     }
   ]
 }

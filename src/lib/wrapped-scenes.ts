@@ -3,7 +3,7 @@ import type { PersonalWrapped, ResolvedWrappedSlide } from "@/lib/wrapped";
 
 export type StoryAccent = "gold" | "cyan" | "coral" | "lime" | "violet";
 
-export type SceneChartItem = { label: string; value?: number; display?: string };
+export type SceneChartItem = { label: string; value?: number; display?: string; rank?: number };
 
 export type SceneChart = {
   type: "bars" | "tiles" | "split" | "chips" | "dots" | "ring" | "columns" | "ladder";
@@ -103,7 +103,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
     scenes.push({ id: "p-rate", kind: "stat", accent: "cyan", eyebrow: "Your year", title: "Of the nights, you were there", description: "Every one of them counted", metric: data.attendance_percentage, metricSuffix: "%", chart: { type: "ring", value: data.attendance_percentage, display: data.nights_tracked ? `${data.nn_attended ?? 0} of ${data.nights_tracked}` : undefined } });
   }
   if (data.total_hours != null) {
-    scenes.push({ id: "p-hours", kind: "stat", accent: "cyan", eyebrow: "Time well spent", title: "Hours spent at YM", description: "Hours of prayer, learning, food, and laughs", metric: data.total_hours });
+    scenes.push({ id: "p-hours", kind: "stat", accent: "cyan", eyebrow: "Time well spent", title: "Hours spent at YM", description: "About six hours a night of prayer, learning, food, and laughs", metric: data.total_hours });
   }
   if (showsStanding(data)) {
     scenes.push({ id: "p-percentile", kind: "text", accent: "coral", eyebrow: "Attendance", title: `Top ${data.attendance_percentile}%`, description: data.roster_size ? `Where you landed among all ${data.roster_size} brothers who came this year` : "Where you landed among every brother who attended this year", chart: data.live_rank && data.roster_size ? { type: "tiles", heading: "Your standing", items: [{ label: "Your place", display: `#${data.live_rank}` }, { label: "Brothers this year", display: String(data.roster_size) }] } : undefined });

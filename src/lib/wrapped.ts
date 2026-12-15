@@ -216,5 +216,17 @@ export function safeStorageFileName(name: string) {
 }
 
 export function formatWrappedMetric(value: number) {
-  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
+}
+
+// How many decimals a slide's number is written with: 50 has none, 51.4 has one, 39422.38 has two
+export function wrappedMetricDecimals(value: number) {
+  if (Number.isInteger(value)) return 0;
+  return Math.abs(value * 10 - Math.round(value * 10)) < 1e-9 ? 1 : 2;
+}
+
+// Formats a number that is still counting up, keeping the decimals of the final value so cents are never rounded away
+export function formatWrappedCount(shown: number, target: number) {
+  const digits = wrappedMetricDecimals(target);
+  return new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(shown);
 }

@@ -32,3 +32,5 @@
 - [x] Use the owner's pasted Wrapped notes for more slides and remove the Wave line
 - [x] Show halaqah topics without counts, only the total number of halaqahs
 - [x] Remove chapter slides 5 and 9, remove Nights tracked from slide 6, and replace How we learned with recurring halaqah reminders
+- [x] Add hours, money collected, top 10 leaderboard, calendar and Instagram slides to Wrapped
+- [ ] Add the study circle count once the owner confirms the number

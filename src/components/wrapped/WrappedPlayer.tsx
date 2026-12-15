@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, X } from "lucide-react";
 import WrappedChart from "@/components/wrapped/WrappedChart";
 import { collagePhotos } from "@/lib/wrapped-assets";
-import { clampStoryIndex, formatWrappedMetric } from "@/lib/wrapped";
+import { clampStoryIndex, formatWrappedCount, formatWrappedMetric } from "@/lib/wrapped";
 import type { StoryScene } from "@/lib/wrapped-scenes";
 
 function usePrefersReducedMotion() {
@@ -34,7 +34,7 @@ function CountUp({ value, reduced }: { value: number; reduced: boolean }) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [value, reduced]);
-  return <>{formatWrappedMetric(Number.isInteger(value) ? Math.round(shown) : Math.round(shown * 10) / 10)}</>;
+  return <>{formatWrappedCount(shown, value)}</>;
 }
 
 type WrappedPlayerProps = {

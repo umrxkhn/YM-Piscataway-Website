@@ -393,7 +393,21 @@
 }
 .wrapped-bar-row:not(.wrapped-bar-row--lead) .wrapped-bar-fill { opacity: 0.7; }
 
+/* Long rankings, such as the top 10 leaderboard, use tighter rows so they fit on a phone */
+.wrapped-bars--dense { gap: 0.3rem; }
+.wrapped-bars--dense .wrapped-bar-row { gap: 0.6rem; }
+.wrapped-bars--dense .wrapped-bar-rank { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; }
+.wrapped-bars--dense .wrapped-bar-row .truncate { font-size: 0.85rem; }
+.wrapped-bars--dense .wrapped-bar-value { font-size: 0.95rem; }
+.wrapped-bars--dense .wrapped-bar-track { margin-top: 0.15rem; height: 0.2rem; }
+@media (max-width: 639px) {
+  .wrapped-scene-copy--chart:has(.wrapped-bars--dense) { gap: 0.9rem; }
+  .wrapped-scene-copy--chart:has(.wrapped-bars--dense) .wrapped-scene-title { font-size: clamp(1.7rem, 7.5vw, 2.5rem); }
+}
+
 .wrapped-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.75rem; }
+/* Four tiles sit two by two instead of three and one */
+.wrapped-tiles:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .wrapped-tile {
   border: 1px solid hsl(var(--wrapped-foreground) / 0.1);
   border-radius: 0.9rem;
@@ -514,6 +528,8 @@
   .wrapped-scene-copy--chart p.mt-6 { margin-top: 1rem; font-size: 1.2rem; }
   .wrapped-chart { padding: 1.75rem; }
   .wrapped-bars { gap: 0.95rem; }
+  .wrapped-bars--dense { gap: 0.5rem; }
+  .wrapped-bars--dense .wrapped-bar-row .truncate { font-size: 1rem; }
 }
 
 @keyframes wrapped-drift {

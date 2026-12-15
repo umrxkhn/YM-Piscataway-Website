@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseSceneChart, personalToScenes } from "@/lib/wrapped-scenes";
-import { buildBrotherhoodMatches, clampStoryIndex, parseAttendanceCsv } from "@/lib/wrapped";
+import { buildBrotherhoodMatches, clampStoryIndex, formatWrappedCount, parseAttendanceCsv } from "@/lib/wrapped";
 
 describe("attendance CSV import", () => {
   it("accepts valid rows and normalizes the email", () => {
@@ -68,6 +68,11 @@ describe("personal Wrapped scenes", () => {
     expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-milestones", "p-personality", "p-closing"]);
   });
 
+  it("shows the hours slide with the hours it was given, 6 per night", () => {
+    const hours = personalToScenes({ ...base, attendance_percentile: 14, total_hours: 30 * 6 }).find((scene) => scene.id === "p-hours");
+    expect(hours?.metric).toBe(180);
+  });
+
   it("shows attendance standing only to the top half", () => {
     const ids = (percentile: number) => personalToScenes({ ...base, attendance_percentile: percentile }).map((scene) => scene.id);
     expect(ids(50)).toContain("p-percentile");
@@ -87,5 +92,13 @@ describe("slide charts", () => {
     expect(parseSceneChart({ type: "pie", items: [] })).toBeUndefined();
     expect(parseSceneChart({ type: "bars", items: "nope" })).toBeUndefined();
     expect(parseSceneChart({ type: "bars", items: [{ label: "MCMC", value: 13 }] })?.items).toHaveLength(1);
+  });
+});
+
+describe("slide numbers", () => {
+  it("shows money to the cent and keeps whole numbers whole", () => {
+    expect(formatWrappedCount(39422.38, 39422.38)).toBe("39,422.38");
+    expect(formatWrappedCount(51.4, 51.4)).toBe("51.4");
+    expect(formatWrappedCount(438, 438)).toBe("438");
   });
 });
