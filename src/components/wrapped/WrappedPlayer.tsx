@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 import WrappedChart from "@/components/wrapped/WrappedChart";
 import { collagePhotos } from "@/lib/wrapped-assets";
 import { clampStoryIndex, formatWrappedCount, formatWrappedMetric } from "@/lib/wrapped";
@@ -241,9 +241,6 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
           <div className="flex shrink-0 gap-2">
             <button type="button" className="wrapped-icon-button" aria-label={paused ? "Resume" : "Pause"} onClick={() => setPaused((value) => !value)}>
               {paused ? <Play size={18} /> : <Pause size={18} />}
-            </button>
-            <button type="button" className="wrapped-icon-button" aria-label="Replay" onClick={replay}>
-              <RotateCcw size={18} />
             </button>
             <button type="button" className="wrapped-icon-button" aria-label="Exit" onClick={onExit}>
               <X size={18} />
