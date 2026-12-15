@@ -133,6 +133,7 @@ export type Database = {
       }
       wrapped_member_summaries: {
         Row: {
+          aliases: string[]
           attendance_count: number
           attendance_percentage: number
           attendance_rank: number
@@ -148,6 +149,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          aliases?: string[]
           attendance_count: number
           attendance_percentage: number
           attendance_rank: number
@@ -162,6 +164,7 @@ export type Database = {
           year?: number
         }
         Update: {
+          aliases?: string[]
           attendance_count?: number
           attendance_percentage?: number
           attendance_rank?: number

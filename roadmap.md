@@ -19,7 +19,7 @@
 - [x] Load the real chapter statistics and per-brother attendance totals
 - [ ] Load real Wrapped photos when the owner sends them
 - [x] Rename or remove the partial-name roster entries as the owner listed
-- [ ] Owner to confirm how Ahsan Ahmed (Hassan) Neegy should type his name
+- [x] Let Ahsan Ahmed open his Wrapped as Ahsan Ahmed or Neegy
 - [x] Switch personal Wrapped to name lookup and match the homepage theme
 - [x] Add gold highlight without bounce to the personal Wrapped card and name field
 - [x] Restrict Wrapped photo downloads to images used in published slides
