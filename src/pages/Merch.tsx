@@ -63,13 +63,13 @@ const Merch = () => {
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-8 py-3 font-semibold text-primary-foreground transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_2px_hsl(var(--primary)/0.4)]"
             >
               <Instagram size={18} aria-hidden="true" />
-              Follow for the drop
+              Follow For The Drop
             </a>
             <Link
               to="/"
               className="rounded-md border border-primary px-8 py-3 font-semibold text-primary transition-all duration-200 hover:scale-105 hover:bg-primary/10 hover:shadow-[0_0_20px_2px_hsl(var(--primary)/0.4)]"
             >
-              Back to home
+              Back To Home
             </Link>
           </div>
         </div>
