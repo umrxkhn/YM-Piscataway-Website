@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, X } from "lucide-react";
+import WrappedChart from "@/components/wrapped/WrappedChart";
 import { collagePhotos } from "@/lib/wrapped-assets";
 import { clampStoryIndex, formatWrappedMetric } from "@/lib/wrapped";
 import type { StoryScene } from "@/lib/wrapped-scenes";
@@ -148,11 +149,16 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
             <div className="wrapped-photo-shade" />
           </>
         )}
+        <div className="wrapped-orb wrapped-orb--one" />
+        <div className="wrapped-orb wrapped-orb--two" />
+        <div className="wrapped-vignette" />
+        <div className={`wrapped-shape ${accentClass}`} style={{ width: "74vmin", height: "74vmin", top: "-25vmin", right: "-23vmin", animationDelay: "0.6s", opacity: 0.14 }} />
         <div className={`wrapped-shape ${accentClass}`} style={{ width: "48vmin", height: "48vmin", top: "-12vmin", right: "-10vmin" }} />
         <div className={`wrapped-shape ${accentClass}`} style={{ width: "26vmin", height: "26vmin", bottom: "8vmin", left: "-8vmin", animationDelay: "1.2s" }} />
 
         <div className={`wrapped-scene-content ${scene.kind === "closing" || scene.kind === "twin" ? "text-center" : ""} ${isPhoto || isCollage ? "!justify-end" : ""}`}>
-          <div className="wrapped-scene-copy">
+          <div className={`wrapped-scene-copy ${scene.chart ? "wrapped-scene-copy--chart" : ""}`}>
+            <div className="min-w-0">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-[hsl(var(--wrapped-muted))]">
               {scene.eyebrow}
             </p>
@@ -188,12 +194,25 @@ const WrappedPlayer = ({ scenes, durationMs, label, onExit }: WrappedPlayerProps
             )}
 
             {scene.footer && <div className="mt-8">{scene.footer}</div>}
+            </div>
+            {scene.chart && <WrappedChart chart={scene.chart} />}
           </div>
         </div>
       </div>
 
       <button type="button" tabIndex={-1} aria-label="Previous slide" className="outline-none absolute inset-y-0 left-0 z-[2] w-[30%] cursor-w-resize" onClick={() => goTo(index - 1)} />
       <button type="button" tabIndex={-1} aria-label="Next slide" className="outline-none absolute inset-y-0 right-0 z-[2] w-[70%] cursor-e-resize" onClick={() => goTo(index + 1)} />
+
+      {index > 0 && (
+        <button type="button" aria-label="Previous" className="wrapped-arrow left-6" onClick={() => goTo(index - 1)}>
+          <ChevronLeft size={26} />
+        </button>
+      )}
+      {index < scenes.length - 1 && (
+        <button type="button" aria-label="Next" className="wrapped-arrow right-6" onClick={() => goTo(index + 1)}>
+          <ChevronRight size={26} />
+        </button>
+      )}
 
       <div className="absolute inset-x-0 top-0 z-10 px-4 pt-[max(0.9rem,env(safe-area-inset-top))]">
         <div className="flex gap-1" aria-hidden="true">

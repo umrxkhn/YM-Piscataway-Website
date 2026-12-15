@@ -21,6 +21,8 @@ export type PersonalWrapped = {
   attendance_percentage?: number | null;
   attendance_rank?: number | null;
   roster_size?: number | null;
+  live_rank?: number | null;
+  roster_average?: number | null;
   total_hours?: number | null;
   attendance_percentile?: number | null;
   longest_streak?: number | null;
@@ -63,6 +65,7 @@ const sampleSlide = (
   image_key: null,
   is_visible: true,
   is_sample: true,
+  chart: null,
   created_at: sampleTimestamp,
   updated_at: sampleTimestamp,
   ...slide,

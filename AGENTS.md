@@ -8,3 +8,4 @@
 - Generate Instagram Story summaries with the browser Canvas API so sharing works without another backend service.
 - No admin UI for Wrapped: the owner sends statistics, attendance and photos in chat and the agent loads them into the Wrapped tables.
 - Keep Merch as a static homepage section without newsletter signup or email functions, because the owner retired the newsletter.
+- Wrapped infographics are data, not code: a chapter slide's ranking or chart lives in the `wrapped_slides.chart` JSON column and is rendered by `WrappedChart`, so the owner's numbers change without a code change.

@@ -64,6 +64,20 @@
       "when": 1797294010883,
       "tag": "0008_wrapped_allow_one_letter_names",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797295266931,
+      "tag": "0009_wrapped_infographics",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797295431251,
+      "tag": "0010_wrapped_remove_first_night_milestone",
+      "breakpoints": true
     }
   ]
 }

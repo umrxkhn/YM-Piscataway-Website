@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Play, Share2 } from "lucide-react";
 import { toast } from "sonner";
@@ -16,6 +16,7 @@ const Wrapped = () => {
   const [mode, setMode] = useState<"landing" | "chapter" | "personal">("landing");
   const [nameInput, setNameInput] = useState("");
   const [name, setName] = useState("");
+  const openWhenReady = useRef(false);
 
   const wrapped = useQuery({
     queryKey: ["wrapped-public"],
@@ -40,6 +41,13 @@ const Wrapped = () => {
       return data as unknown as PersonalWrapped;
     },
   });
+
+  // Unlock opens the personal Wrapped straight away, once the brother's numbers have loaded
+  useEffect(() => {
+    if (!openWhenReady.current || !personal.data) return;
+    openWhenReady.current = false;
+    if (personal.data.found) setMode("personal");
+  }, [personal.data]);
 
   const settings = wrapped.data?.settings ?? defaultWrappedSettings;
   const chapterScenes = useMemo(() => slidesToScenes(wrapped.data?.slides ?? []), [wrapped.data]);
@@ -79,6 +87,7 @@ const Wrapped = () => {
       toast("Please enter your full name");
       return;
     }
+    openWhenReady.current = true;
     setName(trimmed);
   };
 

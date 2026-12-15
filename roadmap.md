@@ -24,3 +24,10 @@
 - [x] Add gold highlight without bounce to the personal Wrapped card and name field
 - [x] Restrict Wrapped photo downloads to images used in published slides
 - [x] Try a real brother's personal Wrapped once attendance is uploaded
+- [x] Add rankings, charts, a richer background and laptop side arrows to Wrapped, and hide photo slides 12 and 13
+- [x] Remove the First Neighborhood Night stat from everyone's personal Wrapped
+- [x] Make the black and white Wrapped slides gold like the others
+- [x] Open the personal Wrapped straight away when Unlock is clicked
+- [x] Add more info slides from the owner's stats file
+- [x] Use the owner's pasted Wrapped notes for more slides and remove the Wave line
+- [x] Show halaqah topics without counts, only the total number of halaqahs

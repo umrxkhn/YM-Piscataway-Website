@@ -285,6 +285,7 @@ export type Database = {
       wrapped_slides: {
         Row: {
           accent: string
+          chart: Json | null
           created_at: string
           description: string
           eyebrow: string
@@ -304,6 +305,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           accent?: string
+          chart?: Json | null
           created_at?: string
           description?: string
           eyebrow?: string
@@ -322,6 +324,7 @@ export type Database = {
         }
         Update: {
           accent?: string
+          chart?: Json | null
           created_at?: string
           description?: string
           eyebrow?: string
