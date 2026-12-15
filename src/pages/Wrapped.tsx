@@ -152,7 +152,7 @@ const Wrapped = () => {
                     : "We couldn't find your name. Try your nickname, your full first and last name, or check the spelling"}
                 </p>
               )}
-              {!name && <p>Enter your first and last name the way your recognized at YM</p>}
+              {!name && <p>Enter your first and last name or nickname the way your recognized at YM</p>}
             </div>
           </section>
 
