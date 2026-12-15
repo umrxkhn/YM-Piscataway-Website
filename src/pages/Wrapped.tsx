@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Play } from "lucide-react";
-import { toast } from "sonner";
 import heroCollage from "@/assets/hero-collage.jpg";
 import heroCollageMobile from "@/assets/hero-collage-mobile.png";
 import WrappedPlayer from "@/components/wrapped/WrappedPlayer";
@@ -15,6 +14,7 @@ import "@/wrapped.css";
 const Wrapped = () => {
   const [mode, setMode] = useState<"landing" | "chapter" | "personal">("landing");
   const [nameInput, setNameInput] = useState("");
+  const [emptyNameError, setEmptyNameError] = useState(false);
   const [name, setName] = useState("");
   const openWhenReady = useRef(false);
 
@@ -62,9 +62,10 @@ const Wrapped = () => {
     event.preventDefault();
     const trimmed = nameInput.trim().replace(/\s+/g, " ");
     if (trimmed.length < 1) {
-      toast("Please enter your full name");
+      setEmptyNameError(true);
       return;
     }
+    setEmptyNameError(false);
     openWhenReady.current = true;
     setName(trimmed);
   };
@@ -74,6 +75,7 @@ const Wrapped = () => {
     setMode("landing");
     setName("");
     setNameInput("");
+    setEmptyNameError(false);
   };
 
   return (
@@ -111,12 +113,17 @@ const Wrapped = () => {
               <input
                 type="text"
                 aria-label="Your Full Name"
+                aria-invalid={emptyNameError}
+                aria-describedby={emptyNameError ? "wrapped-empty-name-error" : undefined}
                 placeholder="Your Full Name"
                 autoComplete="name"
                 className="wrapped-input cursor-text text-center"
                 value={nameInput}
                 maxLength={120}
-                onChange={(event) => setNameInput(event.target.value)}
+                onChange={(event) => {
+                  setNameInput(event.target.value);
+                  setEmptyNameError(false);
+                }}
               />
               <button type="submit" className="wrapped-button shrink-0" disabled={!settings.published || personal.isFetching}>
                 Unlock
@@ -124,16 +131,17 @@ const Wrapped = () => {
             </form>
 
             <div className="mt-4 text-xs leading-relaxed text-[hsl(var(--wrapped-muted))]" aria-live="polite">
-              {name && personal.isFetching && <p>Loading your Wrapped...</p>}
-              {name && !personal.isFetching && personal.isError && <p>We could not load your Wrapped, please try again</p>}
-              {name && !personal.isFetching && personal.data && !personal.data.found && (
+              {emptyNameError && <p id="wrapped-empty-name-error" className="text-sm text-[hsl(var(--wrapped-foreground))]">Please enter your name</p>}
+              {!emptyNameError && name && personal.isFetching && <p>Loading your Wrapped...</p>}
+              {!emptyNameError && name && !personal.isFetching && personal.isError && <p>We could not load your Wrapped, please try again</p>}
+              {!emptyNameError && name && !personal.isFetching && personal.data && !personal.data.found && (
                 <p className="text-sm text-[hsl(var(--wrapped-foreground))]" data-testid="wrapped-name-error">
                   {personal.data.ambiguous
                     ? "More than one brother has this name, please ask your coordinator for help"
                     : "We couldn't find your name. Try your nickname, your full first and last name, or check the spelling"}
                 </p>
               )}
-              {!name && <p>Enter your first and last name or nickname the way your recognized at YM</p>}
+              {!emptyNameError && !name && <p>Enter your first and last name or nickname the way your recognized at YM</p>}
             </div>
           </section>
 
