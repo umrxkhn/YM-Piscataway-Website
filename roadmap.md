@@ -16,8 +16,10 @@
 - [x] Add verified personal Wrapped, twin reveal, and story sharing
 - [x] Add private Wrapped data, administrator roles, and photo storage
 - [x] Test calculations, security-sensitive flows, mobile controls, and production build
-- [ ] Load the real statistics, attendance and photos when the owner sends them
+- [x] Load the real chapter statistics and per-brother attendance totals
+- [ ] Load real Wrapped photos when the owner sends them
+- [ ] Owner to confirm the two Hamza Memon entries and brothers listed by first name only
 - [x] Switch personal Wrapped to name lookup and match the homepage theme
 - [x] Add gold highlight without bounce to the personal Wrapped card and name field
 - [x] Restrict Wrapped photo downloads to images used in published slides
-- [ ] Try a real brother's personal Wrapped once attendance is uploaded
+- [x] Try a real brother's personal Wrapped once attendance is uploaded

@@ -1,5 +1,6 @@
 import ymLogo from "@/assets/ym-logo.png";
 import type { PersonalWrapped } from "@/lib/wrapped";
+import { showsStanding } from "@/lib/wrapped-scenes";
 
 const STORY_WIDTH = 1080;
 const STORY_HEIGHT = 1920;
@@ -102,11 +103,16 @@ export async function createPersonalStoryBlob(data: PersonalWrapped) {
   context.font = '700 54px "Computer Modern Serif", serif';
   context.fillText(data.display_name ?? "Brother", 540, 750);
 
+  const milestoneCount = data.milestones?.length ?? 0;
   const stats = [
     { value: String(data.nn_attended ?? 0), label: "Neighborhood Nights" },
-    { value: String(data.total_hours ?? 0), label: "Hours of brotherhood" },
-    { value: `${data.longest_streak ?? 0} weeks`, label: "Longest streak" },
-    { value: `Top ${data.attendance_percentile ?? 100}%`, label: "Attendance" },
+    data.attendance_percentage != null
+      ? { value: `${data.attendance_percentage}%`, label: "Of nights attended" }
+      : { value: String(data.total_hours ?? 0), label: "Hours of brotherhood" },
+    { value: String(milestoneCount), label: milestoneCount === 1 ? "Milestone unlocked" : "Milestones unlocked" },
+    showsStanding(data)
+      ? { value: `Top ${data.attendance_percentile}%`, label: "Attendance" }
+      : { value: String(data.roster_size ?? ""), label: "Brothers this year" },
   ];
 
   stats.forEach((stat, index) => {
@@ -135,7 +141,7 @@ export async function createPersonalStoryBlob(data: PersonalWrapped) {
   context.fillText("YOUR YM PERSONALITY", 540, 1480);
   context.fillStyle = gold;
   context.font = '700 68px "Computer Modern Serif", serif';
-  wrapText(context, data.personality ?? "The Day One", 540, 1570, 900, 78, 2);
+  wrapText(context, data.personality ?? "Part of the brotherhood", 540, 1570, 900, 78, 2);
 
   context.fillStyle = muted;
   context.font = '400 28px "Computer Modern Serif", serif';

@@ -43,6 +43,13 @@
       "when": 1797290594217,
       "tag": "0005_restrict_wrapped_photo_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797293226353,
+      "tag": "0006_wrapped_member_summaries",
+      "breakpoints": true
     }
   ]
 }

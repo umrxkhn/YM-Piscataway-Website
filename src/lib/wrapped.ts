@@ -17,9 +17,13 @@ export type PersonalWrapped = {
   opted_into_matching?: boolean;
   year?: number;
   nn_attended?: number;
-  total_hours?: number;
-  attendance_percentile?: number;
-  longest_streak?: number;
+  nights_tracked?: number | null;
+  attendance_percentage?: number | null;
+  attendance_rank?: number | null;
+  roster_size?: number | null;
+  total_hours?: number | null;
+  attendance_percentile?: number | null;
+  longest_streak?: number | null;
   most_attended_activity?: string | null;
   first_nn_name?: string | null;
   first_nn_date?: string | null;

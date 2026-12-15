@@ -2,6 +2,8 @@
 
 - Keep the original single-page community site unchanged; implement Wrapped as standalone React routes without the site navbar or footer.
 - Store Wrapped chapter content, participants, attendance, personalities, and matches in Lovable Cloud with RLS; expose a personal summary only through the `get_personal_wrapped_by_name` function, which never returns emails (owner chose name lookup over verification).
+- Personal Wrapped reads per-brother yearly totals from `wrapped_member_summaries` (admin-only RLS), because the owner supplies summaries without emails or per-event rows; the per-event tables stay unused until such data exists.
+- Load owner-supplied roster data straight into the database, never into migrations or repo files, because it holds minors' names.
 - Keep administrator authorization in `public.user_roles` and check it through `public.has_role`; never trust client-provided role claims.
 - Generate Instagram Story summaries with the browser Canvas API so sharing works without another backend service.
 - No admin UI for Wrapped: the owner sends statistics, attendance and photos in chat and the agent loads them into the Wrapped tables.

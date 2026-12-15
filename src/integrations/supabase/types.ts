@@ -131,6 +131,52 @@ export type Database = {
           },
         ]
       }
+      wrapped_member_summaries: {
+        Row: {
+          attendance_count: number
+          attendance_percentage: number
+          attendance_rank: number
+          created_at: string
+          display_name: string
+          id: string
+          member_id: string
+          nights_tracked: number
+          personality: string | null
+          roster_name: string
+          top_percent: number
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          attendance_count: number
+          attendance_percentage: number
+          attendance_rank: number
+          created_at?: string
+          display_name: string
+          id?: string
+          member_id: string
+          nights_tracked?: number
+          personality?: string | null
+          roster_name: string
+          top_percent: number
+          year?: number
+        }
+        Update: {
+          attendance_count?: number
+          attendance_percentage?: number
+          attendance_rank?: number
+          created_at?: string
+          display_name?: string
+          id?: string
+          member_id?: string
+          nights_tracked?: number
+          personality?: string | null
+          roster_name?: string
+          top_percent?: number
+          year?: number
+        }
+        Relationships: []
+      }
       wrapped_participants: {
         Row: {
           created_at: string

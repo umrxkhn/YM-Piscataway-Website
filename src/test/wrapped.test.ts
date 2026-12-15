@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { personalToScenes } from "@/lib/wrapped-scenes";
 import { buildBrotherhoodMatches, clampStoryIndex, parseAttendanceCsv } from "@/lib/wrapped";
 
 describe("attendance CSV import", () => {
@@ -56,5 +57,20 @@ describe("slideshow navigation", () => {
     expect(clampStoryIndex(-1, 5)).toBe(0);
     expect(clampStoryIndex(9, 5)).toBe(4);
     expect(clampStoryIndex(2, 5)).toBe(2);
+  });
+});
+
+describe("personal Wrapped scenes", () => {
+  const base = { found: true, display_name: "Ali Khan", year: 2026, nn_attended: 30, nights_tracked: 45, attendance_percentage: 66.7, roster_size: 172, milestones: ["First Neighborhood Night"], personality: "The Regular", total_hours: null, longest_streak: null, most_attended_activity: null, first_nn_name: null, brotherhood_twin: null };
+
+  it("never shows hours, streak, activity, first night or twin when they were not recorded", () => {
+    const ids = personalToScenes({ ...base, attendance_percentile: 14 }).map((scene) => scene.id);
+    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-milestones", "p-personality", "p-closing"]);
+  });
+
+  it("shows attendance standing only to the top half", () => {
+    const ids = (percentile: number) => personalToScenes({ ...base, attendance_percentile: percentile }).map((scene) => scene.id);
+    expect(ids(50)).toContain("p-percentile");
+    expect(ids(52.9)).not.toContain("p-percentile");
   });
 });
