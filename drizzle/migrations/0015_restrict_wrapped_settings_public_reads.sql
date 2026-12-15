@@ -1,0 +1,3 @@
+DROP POLICY "Wrapped settings are readable" ON public.wrapped_settings;
+CREATE POLICY "Current Wrapped settings are publicly readable" ON public.wrapped_settings FOR SELECT TO anon USING (id = 'piscataway-2026');
+CREATE POLICY "Current Wrapped settings and admin settings are readable" ON public.wrapped_settings FOR SELECT TO authenticated USING (id = 'piscataway-2026' OR (select public.has_role((select auth.uid()), 'admin')));

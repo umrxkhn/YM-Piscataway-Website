@@ -106,6 +106,13 @@
       "when": 1797298362491,
       "tag": "0014_wrapped_personal_attendance_twin",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797342730111,
+      "tag": "0015_restrict_wrapped_settings_public_reads",
+      "breakpoints": true
     }
   ]
 }

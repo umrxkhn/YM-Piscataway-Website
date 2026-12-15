@@ -14,3 +14,4 @@
 - Personal Wrapped ranking neighbours and the attendance twin come from `get_personal_wrapped_by_name` using yearly totals only; the twin is the closest total, never described as overlapping nights.
 - Render the attendance twin with only the twin's name, large gold typography, the supplied comparison and a quiet edition label; omit the viewer's name and decorative cards to keep the reveal focused.
 - Wrapped infographics are data, not code: a chapter slide's ranking or chart lives in the `wrapped_slides.chart` JSON column and is rendered by `WrappedChart`, so the owner's numbers change without a code change.
+- Public Wrapped settings reads are scoped to the edition the page requests, with administrator-only reads for other editions; keep the current edition readable when unpublished so the page can respect its availability flag.
