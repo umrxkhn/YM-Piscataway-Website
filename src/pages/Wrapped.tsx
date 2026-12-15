@@ -75,7 +75,7 @@ const Wrapped = () => {
   const unlock = (event: React.FormEvent) => {
     event.preventDefault();
     const trimmed = nameInput.trim().replace(/\s+/g, " ");
-    if (trimmed.length < 2) {
+    if (trimmed.length < 1) {
       toast("Please enter your full name");
       return;
     }

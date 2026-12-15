@@ -57,6 +57,13 @@
       "when": 1797293817864,
       "tag": "0007_wrapped_member_aliases",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797294010883,
+      "tag": "0008_wrapped_allow_one_letter_names",
+      "breakpoints": true
     }
   ]
 }
