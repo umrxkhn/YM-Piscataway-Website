@@ -173,7 +173,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
       kind: "twin",
       accent: "violet",
       eyebrow: "The reveal",
-      title: "Who is your attendance twin?",
+      title: "Your YM twin",
       description: same
         ? `You both came to ${mine} ${mine === 1 ? "night" : "nights"} this year`
         : `You came to ${mine} ${mine === 1 ? "night" : "nights"}, he came to ${data.attendance_twin_nights}, the closest to you of any brother`,

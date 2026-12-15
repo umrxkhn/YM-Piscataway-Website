@@ -10,6 +10,8 @@
 
 ## Wrapped
 
+- [x] Add a Back to home option on the Wrapped landing page
+- [x] Remove the mark before chapter views and rename personal slide 9 to Your YM twin with a quick reveal
 - [x] Add bounce and gold highlight to the Coming Soon merch bubble
 - [x] Remove the selected sample-data notice from the Wrapped landing page
 - [x] Build the public Wrapped landing page and cinematic chapter slideshow

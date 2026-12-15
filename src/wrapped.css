@@ -321,8 +321,8 @@
 
 .wrapped-twin-stage { display: grid; margin-top: 2rem; }
 .wrapped-twin-stage > * { grid-area: 1 / 1; }
-.wrapped-twin-wait { animation: wrapped-pulse 800ms ease-in-out 3, wrapped-twin-out 400ms ease-in 2400ms forwards; }
-.wrapped-twin-reveal { animation: wrapped-twin-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 2800ms both; }
+.wrapped-twin-wait { animation: wrapped-twin-out 200ms ease-in forwards; }
+.wrapped-twin-reveal { animation: wrapped-twin-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
 
 @keyframes wrapped-twin-out { to { opacity: 0; transform: scale(0.6); } }
 @keyframes wrapped-twin-in {

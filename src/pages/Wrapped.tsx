@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Download, Play, Share2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Download, Play, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import heroCollage from "@/assets/hero-collage.jpg";
 import heroCollageMobile from "@/assets/hero-collage-mobile.png";
@@ -106,6 +107,9 @@ const Wrapped = () => {
         <div className="absolute inset-0 bg-background/75" />
 
         <div className="wrapped-enter relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
+          <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to home
+          </Link>
           <h1 className="font-heading font-normal uppercase text-gold-gradient">
             <span className="block text-5xl leading-tight tracking-tight sm:text-7xl md:text-8xl">YOUNG MUSLIMS</span>
             <span className="mt-1 block text-3xl tracking-wide sm:text-5xl md:text-6xl">PISCATAWAY</span>
