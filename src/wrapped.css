@@ -358,7 +358,11 @@
 }
 .wrapped-scene--twin .wrapped-shape { display: none; }
 .wrapped-scene--twin::before { opacity: 0.15; }
-.wrapped-scene--twin { background: radial-gradient(ellipse at 50% 45%, hsl(var(--wrapped-gold) / 0.11), transparent 60%), hsl(var(--wrapped-background)); }
+.wrapped-scene--twin { background: radial-gradient(ellipse at 50% 45%, hsl(var(--wrapped-gold) / 0.23), transparent 65%), hsl(var(--wrapped-background)); }
+.wrapped-scene--twin::after { content: ""; position: absolute; width: min(80vw, 650px); aspect-ratio: 1; top: 50%; left: 50%; border: 1px solid hsl(var(--wrapped-gold) / 0.22); border-radius: 50%; box-shadow: 0 0 80px hsl(var(--wrapped-gold) / 0.09), inset 0 0 80px hsl(var(--wrapped-gold) / 0.06); transform: translate(-50%, -50%); pointer-events: none; animation: wrapped-twin-halo 900ms ease-out both; }
+@keyframes wrapped-twin-halo { from { opacity: 0; transform: translate(-50%, -50%) scale(0.92); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.wrapped-scene--twin .wrapped-twin-reveal { animation-name: wrapped-twin-soft-in; }
+@keyframes wrapped-twin-soft-in { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
 .wrapped-scene-copy .wrapped-display.wrapped-twin-heading { font-family: Inter, sans-serif; font-size: clamp(12px, 1.8dvh, 16px); letter-spacing: 0.3em; line-height: 1.5; margin-top: 0; color: hsl(var(--wrapped-foreground) / 0.7); }
 .wrapped-twin-edition { margin-top: clamp(30px, 5dvh, 56px); font-size: 9px; text-transform: uppercase; letter-spacing: 0.22em; color: hsl(var(--wrapped-muted)); }
 .wrapped-twin-name { font-family: "Computer Modern Serif", serif; line-height: 0.98; text-wrap: balance; overflow-wrap: anywhere; text-transform: uppercase; letter-spacing: -0.035em; font-size: clamp(42px, 11vw, 104px); color: hsl(var(--wrapped-gold)); text-shadow: 0 0 40px hsl(var(--wrapped-gold) / 0.12); }
