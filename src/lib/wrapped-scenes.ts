@@ -101,11 +101,11 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
 
   const scenes: StoryScene[] = [
     { id: "p-intro", kind: "text", accent: "gold", eyebrow: `Your ${year}`, title: `${firstName}, this was your year`, description: "Every Friday you showed up became part of the story" },
-    { id: "p-nn", kind: "stat", accent: "gold", eyebrow: "You showed up", title: "Neighborhood Nights attended", description: data.nights_tracked ? `Out of ${data.nights_tracked} nights this year` : "Each one a night of brotherhood", metric: data.nn_attended ?? 0, chart: data.nights_tracked ? { type: "dots", heading: "Your year, night by night", filled: data.nn_attended ?? 0, total: data.nights_tracked } : undefined },
+    { id: "p-nn", kind: "stat", accent: "gold", eyebrow: "You showed up", title: "NN'S attended", description: data.nights_tracked ? `Out of ${data.nights_tracked} NN'S this year` : "Each one a night of brotherhood", metric: data.nn_attended ?? 0, chart: data.nights_tracked ? { type: "dots", heading: "Your year, night by night", filled: data.nn_attended ?? 0, total: data.nights_tracked } : undefined },
   ];
 
   if (data.attendance_percentage != null) {
-    scenes.push({ id: "p-rate", kind: "stat", accent: "cyan", eyebrow: "Your year", title: "Of the nights, you were there", description: "Every one of them counted", metric: data.attendance_percentage, metricSuffix: "%", chart: { type: "ring", value: data.attendance_percentage, display: data.nights_tracked ? `${data.nn_attended ?? 0} of ${data.nights_tracked}` : undefined } });
+    scenes.push({ id: "p-rate", kind: "stat", accent: "cyan", eyebrow: "Your year", title: "Of the NN'S, you were there", description: "Every one of them counted", metric: data.attendance_percentage, metricSuffix: "%", chart: { type: "ring", value: data.attendance_percentage, display: data.nights_tracked ? `${data.nn_attended ?? 0} of ${data.nights_tracked}` : undefined } });
   }
   if (data.total_hours != null) {
     scenes.push({ id: "p-hours", kind: "stat", accent: "cyan", eyebrow: "Time well spent", title: "Hours spent at YM", description: "About six hours a night of prayer, learning, food, and laughs", metric: data.total_hours });
@@ -119,7 +119,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
       eyebrow: "Attendance",
       title: standingTitle(data),
       description: perfect
-        ? `Perfect attendance, all ${data.nights_tracked} nights, more than any other brother this year`
+        ? `Perfect attendance, all ${data.nights_tracked} NN'S, more than any other brother this year`
         : data.roster_size
           ? `Where you landed among all ${data.roster_size} brothers who came this year`
           : "Where you landed among every brother who attended this year",
@@ -139,7 +139,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
       description: "Your place in attendance, with the brothers right around you",
       chart: {
         type: "bars",
-        heading: "Nights attended",
+        heading: "NN'S attended",
         ranked: true,
         active: "You",
         items: neighbors.map((row) => ({ label: row.is_self ? "You" : row.name, value: row.nights, rank: row.rank })),
@@ -147,7 +147,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
     });
   }
   if (showsComparison(data)) {
-    scenes.push({ id: "p-compare", kind: "text", accent: "gold", eyebrow: "You and the chapter", title: "Above the average", description: `The average brother came to ${data.roster_average} nights this year`, chart: { type: "bars", heading: "Nights attended", items: [{ label: "You", value: data.nn_attended ?? 0 }, { label: "Average brother", value: data.roster_average ?? 0 }] } });
+    scenes.push({ id: "p-compare", kind: "text", accent: "gold", eyebrow: "You and the chapter", title: "Above the average", description: `The average brother came to ${data.roster_average} NN'S this year`, chart: { type: "bars", heading: "NN'S attended", items: [{ label: "You", value: data.nn_attended ?? 0 }, { label: "Average brother", value: data.roster_average ?? 0 }] } });
   }
   if (data.longest_streak != null) {
     scenes.push({ id: "p-streak", kind: "stat", accent: "lime", eyebrow: "Longest streak", title: "Weeks in a row", description: "Your longest run of back-to-back weeks", metric: data.longest_streak });
@@ -163,7 +163,7 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
     scenes.push({ id: "p-personality", kind: "text", accent: "coral", eyebrow: "Your YM personality", title: data.personality, description: data.personality_description ?? "", chart: personalityTiers.some((tier) => tier.label === data.personality) ? { type: "ladder", heading: "The six YM personalities", items: personalityTiers, active: data.personality } : undefined });
   }
   if (data.brotherhood_twin) {
-    scenes.push({ id: "p-twin", kind: "twin", accent: "violet", eyebrow: "The reveal", title: "Who is YOUR Brotherhood Twin?", description: `${Math.round((data.twin_score ?? 0) * 100)}% of your nights overlapped`, twinName: data.brotherhood_twin, durationMs: 11000 });
+    scenes.push({ id: "p-twin", kind: "twin", accent: "violet", eyebrow: "The reveal", title: "Who is YOUR Brotherhood Twin?", description: `${Math.round((data.twin_score ?? 0) * 100)}% of your NN'S overlapped`, twinName: data.brotherhood_twin, durationMs: 11000 });
   }
   // Only yearly totals exist, so the twin is the brother with the closest total, and the slide says exactly that
   if (data.attendance_twin && data.attendance_twin_nights != null) {
@@ -176,8 +176,8 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
       eyebrow: "The reveal",
       title: "Your YM twin",
       description: same
-        ? `You both came to ${mine} ${mine === 1 ? "night" : "nights"} this year`
-        : `You came to ${mine} ${mine === 1 ? "night" : "nights"}, he came to ${data.attendance_twin_nights}, the closest to you of any brother`,
+        ? `You both came to ${mine} ${mine === 1 ? "night" : "NN'S"} this year`
+        : `You came to ${mine} ${mine === 1 ? "night" : "NN'S"}, he came to ${data.attendance_twin_nights}, the closest to you of any brother`,
       twinName: data.attendance_twin,
       twinSelfName: data.display_name ?? firstName,
       durationMs: 11000,

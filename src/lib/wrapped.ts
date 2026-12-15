@@ -79,7 +79,7 @@ const sampleSlide = (
 
 export const fallbackWrappedSlides: WrappedSlide[] = [
   sampleSlide({ sort_order: 10, eyebrow: "YM Piscataway · 2026", title: "A year built together", description: "Every Friday became a story, and every story became brotherhood", slide_type: "text" }),
-  sampleSlide({ sort_order: 20, title: "Neighborhood Nights hosted", description: "Fridays spent praying, learning, eating, and growing together", metric: 42 }),
+  sampleSlide({ sort_order: 20, title: "NN'S hosted", description: "Fridays spent praying, learning, eating, and growing together", metric: 42 }),
   sampleSlide({ sort_order: 30, title: "Hours of brotherhood", description: "Time that turned familiar faces into lifelong friends", metric: 126, accent: "cyan" }),
   sampleSlide({ sort_order: 40, title: "Brothers who attended", description: "Different stories, one community, one unforgettable year", metric: 85, accent: "coral" }),
   sampleSlide({ sort_order: 50, title: "Halaqahs delivered", description: "Reminders that grounded us and brought us closer to our purpose", metric: 36, accent: "violet" }),
@@ -89,7 +89,7 @@ export const fallbackWrappedSlides: WrappedSlide[] = [
   sampleSlide({ sort_order: 90, title: "Raised for the community", description: "Generosity that helped keep the mission moving", metric: 12500, metric_prefix: "$", accent: "lime" }),
   sampleSlide({ sort_order: 100, title: "Community service impact", description: "Volunteer hours dedicated to serving others", metric: 240, accent: "violet" }),
   sampleSlide({ sort_order: 110, title: "Big events. Bigger memories.", description: "Conventions, retreats, and trips that brought us even closer", slide_type: "photo", image_key: "hero-photo-1", eyebrow: "Sample memory" }),
-  sampleSlide({ sort_order: 120, title: "The moments between the moments", description: "The laughs, late nights, and snapshots we will carry forward", slide_type: "collage", image_key: "hero-photo-8", accent: "coral", eyebrow: "Sample memory" }),
+  sampleSlide({ sort_order: 120, title: "The moments between the moments", description: "The laughs, late NN'S, and snapshots we will carry forward", slide_type: "collage", image_key: "hero-photo-8", accent: "coral", eyebrow: "Sample memory" }),
   sampleSlide({ sort_order: 130, title: "2027, we are just getting started", description: "More Fridays, more growth, more brotherhood, InshaAllah", slide_type: "closing", eyebrow: "Looking ahead" }),
 ];
 

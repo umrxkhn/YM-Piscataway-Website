@@ -10,6 +10,9 @@
 
 ## Wrapped
 
+- [x] Keep slide 5's age range on one line and verify screen sizes
+- [x] Change Nights to NN'S across chapter and personal Wrapped
+
 - [x] Give Your YM twin a gold, screenshot-ready card and check phone and desktop layouts
 
 - [x] Remove chapter slide 9, Brothers came 10 or more nights

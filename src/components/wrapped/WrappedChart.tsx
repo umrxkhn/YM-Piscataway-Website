@@ -58,7 +58,7 @@ const WrappedChart = ({ chart }: { chart: SceneChart }) => {
         <div className="wrapped-tiles">
           {items.map((item, index) => (
             <div key={item.label} className="wrapped-tile" style={delay(index, 120)}>
-              <p className="wrapped-tile-value">{item.display ?? item.value}</p>
+              <p className={`wrapped-tile-value ${String(item.display ?? item.value ?? "").length > 4 ? "wrapped-tile-value--wide" : ""}`}>{item.display ?? item.value}</p>
               <p className="wrapped-tile-label">{item.label}</p>
             </div>
           ))}

@@ -120,10 +120,10 @@ describe("personal Wrapped scenes", () => {
   it("shows the attendance twin as the closest total, never as overlapping nights", () => {
     const twin = personalToScenes({ ...base, attendance_twin: "Bilal Noor", attendance_twin_nights: 29 }).find((scene) => scene.id === "p-attendance-twin");
     expect(twin?.twinName).toBe("Bilal Noor");
-    expect(twin?.description).toBe("You came to 30 nights, he came to 29, the closest to you of any brother");
+    expect(twin?.description).toBe("You came to 30 NN'S, he came to 29, the closest to you of any brother");
     expect(twin?.description).not.toContain("overlap");
     const same = personalToScenes({ ...base, attendance_twin: "Bilal Noor", attendance_twin_nights: 30 }).find((scene) => scene.id === "p-attendance-twin");
-    expect(same?.description).toBe("You both came to 30 nights this year");
+    expect(same?.description).toBe("You both came to 30 NN'S this year");
   });
 
   it("compares a brother with the average only when he is above it", () => {
