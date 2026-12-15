@@ -34,3 +34,6 @@
 - [x] Remove chapter slides 5 and 9, remove Nights tracked from slide 6, and replace How we learned with recurring halaqah reminders
 - [x] Add hours, money collected, top 10 leaderboard, calendar and Instagram slides to Wrapped
 - [ ] Add the study circle count once the owner confirms the number
+- [x] Reorder the chapter slides so they flow, add pie charts, and apply the owner's slide edits (Retreat wording, halaqah and calendar removals, money rankings, 250,000 yearly views)
+- [x] Remove the milestones slide and show the first-place brother as #1 in his personal Wrapped
+- [x] Return to an empty name field after closing a personal Wrapped, and show a clearer message when a name is not found

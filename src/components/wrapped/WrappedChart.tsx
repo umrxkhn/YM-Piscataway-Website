@@ -6,6 +6,7 @@ const delay = (index: number, step = 90, base = 350): CSSProperties => ({ animat
 const WrappedChart = ({ chart }: { chart: SceneChart }) => {
   const items = chart.items ?? [];
   const max = Math.max(1, ...items.map((item) => item.value ?? 0));
+  const pieTotal = Math.max(1, items.reduce((sum, item) => sum + (item.value ?? 0), 0));
 
   return (
     <div className="wrapped-chart" data-testid="wrapped-chart" data-chart={chart.type}>
@@ -95,6 +96,43 @@ const WrappedChart = ({ chart }: { chart: SceneChart }) => {
           {Array.from({ length: chart.total ?? 0 }, (_, index) => (
             <span key={index} className={`wrapped-dot ${index < (chart.filled ?? 0) ? "wrapped-dot--on" : ""}`} style={delay(index, 22)} />
           ))}
+        </div>
+      )}
+
+      {chart.type === "pie" && (
+        <div className="wrapped-pie">
+          <div className="wrapped-pie-figure">
+            <svg viewBox="0 0 120 120" role="img" aria-label={items.map((item) => `${item.label} ${item.value ?? 0}`).join(", ")}>
+              {items.map((item, index) => {
+                const before = items.slice(0, index).reduce((sum, other) => sum + (other.value ?? 0), 0);
+                const share = ((item.value ?? 0) / pieTotal) * 100;
+                return (
+                  <circle
+                    key={item.label}
+                    cx="60"
+                    cy="60"
+                    r="46"
+                    pathLength={100}
+                    className={`wrapped-pie-slice wrapped-pie-slice--${index % 5}`}
+                    strokeDasharray={`${Math.max(0, share - 0.8)} 100`}
+                    strokeDashoffset={-(before / pieTotal) * 100}
+                    style={delay(index, 140, 250)}
+                  />
+                );
+              })}
+            </svg>
+            {chart.display && <p className="wrapped-pie-center">{chart.display}</p>}
+          </div>
+          <ul className="wrapped-pie-legend">
+            {items.map((item, index) => (
+              <li key={item.label}>
+                <span className={`wrapped-pie-swatch wrapped-pie-slice--${index % 5}`} />
+                <span className="min-w-0 flex-1">{item.label}</span>
+                <span className="wrapped-pie-value">{item.display ?? item.value}</span>
+                <span className="wrapped-pie-share">{Math.round(((item.value ?? 0) / pieTotal) * 100)}%</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

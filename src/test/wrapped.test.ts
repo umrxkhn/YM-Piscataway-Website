@@ -65,7 +65,7 @@ describe("personal Wrapped scenes", () => {
 
   it("never shows hours, streak, activity, first night or twin when they were not recorded", () => {
     const ids = personalToScenes({ ...base, attendance_percentile: 14 }).map((scene) => scene.id);
-    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-milestones", "p-personality", "p-closing"]);
+    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-personality", "p-closing"]);
   });
 
   it("shows the hours slide with the hours it was given, 6 per night", () => {
@@ -79,6 +79,18 @@ describe("personal Wrapped scenes", () => {
     expect(ids(52.9)).not.toContain("p-percentile");
   });
 
+  it("never shows a milestones slide", () => {
+    expect(personalToScenes({ ...base, attendance_percentile: 14 }).map((scene) => scene.id)).not.toContain("p-milestones");
+  });
+
+  it("shows the brother in first place as #1 instead of a percentage", () => {
+    const first = personalToScenes({ ...base, nn_attended: 45, attendance_percentile: 0.6, live_rank: 1 }).find((scene) => scene.id === "p-percentile");
+    expect(first?.title).toBe("#1 in attendance");
+    expect(first?.description).toContain("Perfect attendance");
+    const second = personalToScenes({ ...base, nn_attended: 43, attendance_percentile: 1.2, live_rank: 2 }).find((scene) => scene.id === "p-percentile");
+    expect(second?.title).toBe("Top 1.2%");
+  });
+
   it("compares a brother with the average only when he is above it", () => {
     const ids = (nn_attended: number) => personalToScenes({ ...base, nn_attended, roster_average: 14.5 }).map((scene) => scene.id);
     expect(ids(30)).toContain("p-compare");
@@ -89,7 +101,7 @@ describe("personal Wrapped scenes", () => {
 describe("slide charts", () => {
   it("ignores anything that is not a known chart", () => {
     expect(parseSceneChart(null)).toBeUndefined();
-    expect(parseSceneChart({ type: "pie", items: [] })).toBeUndefined();
+    expect(parseSceneChart({ type: "radar", items: [] })).toBeUndefined();
     expect(parseSceneChart({ type: "bars", items: "nope" })).toBeUndefined();
     expect(parseSceneChart({ type: "bars", items: [{ label: "MCMC", value: 13 }] })?.items).toHaveLength(1);
   });

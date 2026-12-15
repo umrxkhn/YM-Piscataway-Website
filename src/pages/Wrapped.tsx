@@ -91,7 +91,9 @@ const Wrapped = () => {
     setName(trimmed);
   };
 
-  const reset = () => {
+  // Leaving a personal Wrapped clears the name, so the next brother starts from an empty field
+  const closePersonal = () => {
+    setMode("landing");
     setName("");
     setNameInput("");
   };
@@ -124,53 +126,34 @@ const Wrapped = () => {
           <section className="wrapped-unlock-card mt-9 w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
-            {!name && (
-              <>
-                <form onSubmit={unlock} className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  <input
-                    type="text"
-                    aria-label="Your Full Name"
-                    placeholder="Your Full Name"
-                    autoComplete="name"
-                    className="wrapped-input cursor-text text-center"
-                    value={nameInput}
-                    maxLength={120}
-                    onChange={(event) => setNameInput(event.target.value)}
-                  />
-                  <button type="submit" className="wrapped-button shrink-0" disabled={!settings.published}>
-                    Unlock
-                  </button>
-                </form>
-                <p className="mt-4 text-xs leading-relaxed text-[hsl(var(--wrapped-muted))]">
-                  Enter your first and last name the way your recognized at YM
-                </p>
-              </>
-            )}
+            <form onSubmit={unlock} className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <input
+                type="text"
+                aria-label="Your Full Name"
+                placeholder="Your Full Name"
+                autoComplete="name"
+                className="wrapped-input cursor-text text-center"
+                value={nameInput}
+                maxLength={120}
+                onChange={(event) => setNameInput(event.target.value)}
+              />
+              <button type="submit" className="wrapped-button shrink-0" disabled={!settings.published || personal.isFetching}>
+                Unlock
+              </button>
+            </form>
 
-            {name && (
-              <div className="mt-4 text-sm leading-relaxed">
-                {personal.isLoading && <p>Loading your Wrapped...</p>}
-                {personal.isError && <p>We could not load your Wrapped, please try again</p>}
-                {personal.data && !personal.data.found && (
-                  <p>
-                    {personal.data.ambiguous
-                      ? "More than one brother has this name, please ask your coordinator for help"
-                      : `We could not find attendance for ${name} yet. Check the spelling or ask your coordinator`}
-                  </p>
-                )}
-                {personal.data?.found && (
-                  <>
-                    <p className="text-base">Assalamu alaikum, <strong>{personal.data.display_name}</strong>. Your Wrapped is ready</p>
-                    <button type="button" className="wrapped-button mt-4" onClick={() => setMode("personal")}>
-                      <Play size={18} fill="currentColor" /> Play My Wrapped
-                    </button>
-                  </>
-                )}
-                <button type="button" className="mx-auto mt-4 block text-xs text-[hsl(var(--wrapped-muted))] underline underline-offset-4" onClick={reset}>
-                  Try a different name
-                </button>
-              </div>
-            )}
+            <div className="mt-4 text-xs leading-relaxed text-[hsl(var(--wrapped-muted))]" aria-live="polite">
+              {name && personal.isFetching && <p>Loading your Wrapped...</p>}
+              {name && !personal.isFetching && personal.isError && <p>We could not load your Wrapped, please try again</p>}
+              {name && !personal.isFetching && personal.data && !personal.data.found && (
+                <p className="text-sm text-[hsl(var(--wrapped-foreground))]" data-testid="wrapped-name-error">
+                  {personal.data.ambiguous
+                    ? "More than one brother has this name, please ask your coordinator for help"
+                    : "We couldn't find your name. Try your nickname, your full first and last name, or check the spelling"}
+                </p>
+              )}
+              {!name && <p>Enter your first and last name the way your recognized at YM</p>}
+            </div>
           </section>
 
         </div>
@@ -180,7 +163,7 @@ const Wrapped = () => {
         <WrappedPlayer scenes={chapterScenes} durationMs={settings.story_duration_ms} label={settings.title} onExit={() => setMode("landing")} />
       )}
       {mode === "personal" && personalScenes.length > 0 && (
-        <WrappedPlayer scenes={personalScenes} durationMs={settings.story_duration_ms} label={`My Wrapped ${settings.year}`} onExit={() => setMode("landing")} />
+        <WrappedPlayer scenes={personalScenes} durationMs={settings.story_duration_ms} label={`My Wrapped ${settings.year}`} onExit={closePersonal} />
       )}
     </div>
   );

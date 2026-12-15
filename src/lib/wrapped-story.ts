@@ -103,15 +103,12 @@ export async function createPersonalStoryBlob(data: PersonalWrapped) {
   context.font = '700 54px "Computer Modern Serif", serif';
   context.fillText(data.display_name ?? "Brother", 540, 750);
 
-  const milestoneCount = data.milestones?.length ?? 0;
   const stats = [
     { value: String(data.nn_attended ?? 0), label: "Neighborhood Nights" },
-    data.attendance_percentage != null
-      ? { value: `${data.attendance_percentage}%`, label: "Of nights attended" }
-      : { value: String(data.total_hours ?? 0), label: "Hours of brotherhood" },
-    { value: String(milestoneCount), label: milestoneCount === 1 ? "Milestone unlocked" : "Milestones unlocked" },
+    { value: `${data.attendance_percentage ?? 0}%`, label: "Of nights attended" },
+    { value: String(data.total_hours ?? 0), label: "Hours of brotherhood" },
     showsStanding(data)
-      ? { value: `Top ${data.attendance_percentile}%`, label: "Attendance" }
+      ? { value: data.live_rank === 1 ? "#1" : `Top ${data.attendance_percentile}%`, label: "Attendance" }
       : { value: String(data.roster_size ?? ""), label: "Brothers this year" },
   ];
 

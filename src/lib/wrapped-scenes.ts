@@ -6,7 +6,7 @@ export type StoryAccent = "gold" | "cyan" | "coral" | "lime" | "violet";
 export type SceneChartItem = { label: string; value?: number; display?: string; rank?: number };
 
 export type SceneChart = {
-  type: "bars" | "tiles" | "split" | "chips" | "dots" | "ring" | "columns" | "ladder";
+  type: "bars" | "tiles" | "split" | "chips" | "dots" | "ring" | "columns" | "ladder" | "pie";
   heading?: string;
   ranked?: boolean;
   items?: SceneChartItem[];
@@ -17,7 +17,7 @@ export type SceneChart = {
   active?: string;
 };
 
-const chartTypes = ["bars", "tiles", "split", "chips", "dots", "ring", "columns", "ladder"];
+const chartTypes = ["bars", "tiles", "split", "chips", "dots", "ring", "columns", "ladder", "pie"];
 
 // Slides store their chart as free-form JSON, so anything that is not a known chart is ignored
 export function parseSceneChart(value: unknown): SceneChart | undefined {
@@ -73,6 +73,11 @@ export function showsStanding(data: PersonalWrapped) {
   return data.attendance_percentile != null && data.attendance_percentile <= 50;
 }
 
+// The brother in first place sees "#1" rather than a percentage, which could never read better than his place
+export function standingTitle(data: PersonalWrapped) {
+  return data.live_rank === 1 ? "#1 in attendance" : `Top ${data.attendance_percentile}%`;
+}
+
 // The owner's personality tiers, by share of tracked nights attended
 export const personalityTiers: SceneChartItem[] = [
   { label: "The Never Misses", display: "95 to 100%" },
@@ -92,7 +97,6 @@ export function showsComparison(data: PersonalWrapped) {
 export function personalToScenes(data: PersonalWrapped): StoryScene[] {
   const year = data.year ?? 2026;
   const firstName = (data.display_name ?? "Brother").split(" ")[0];
-  const milestones = data.milestones ?? [];
 
   const scenes: StoryScene[] = [
     { id: "p-intro", kind: "text", accent: "gold", eyebrow: `Your ${year}`, title: `${firstName}, this was your year`, description: "Every Friday you showed up became part of the story" },
@@ -106,7 +110,20 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
     scenes.push({ id: "p-hours", kind: "stat", accent: "cyan", eyebrow: "Time well spent", title: "Hours spent at YM", description: "About six hours a night of prayer, learning, food, and laughs", metric: data.total_hours });
   }
   if (showsStanding(data)) {
-    scenes.push({ id: "p-percentile", kind: "text", accent: "coral", eyebrow: "Attendance", title: `Top ${data.attendance_percentile}%`, description: data.roster_size ? `Where you landed among all ${data.roster_size} brothers who came this year` : "Where you landed among every brother who attended this year", chart: data.live_rank && data.roster_size ? { type: "tiles", heading: "Your standing", items: [{ label: "Your place", display: `#${data.live_rank}` }, { label: "Brothers this year", display: String(data.roster_size) }] } : undefined });
+    const perfect = data.live_rank === 1 && data.nights_tracked != null && data.nn_attended === data.nights_tracked;
+    scenes.push({
+      id: "p-percentile",
+      kind: "text",
+      accent: "coral",
+      eyebrow: "Attendance",
+      title: standingTitle(data),
+      description: perfect
+        ? `Perfect attendance, all ${data.nights_tracked} tracked nights, more than any other brother this year`
+        : data.roster_size
+          ? `Where you landed among all ${data.roster_size} brothers who came this year`
+          : "Where you landed among every brother who attended this year",
+      chart: data.live_rank && data.roster_size ? { type: "tiles", heading: "Your standing", items: [{ label: "Your place", display: `#${data.live_rank}` }, { label: "Brothers this year", display: String(data.roster_size) }] } : undefined,
+    });
   }
   if (showsComparison(data)) {
     scenes.push({ id: "p-compare", kind: "text", accent: "gold", eyebrow: "You and the chapter", title: "Above the average", description: `The average brother came to ${data.roster_average} nights this year`, chart: { type: "bars", heading: "Nights attended", items: [{ label: "You", value: data.nn_attended ?? 0 }, { label: "Average brother", value: data.roster_average ?? 0 }] } });
@@ -121,7 +138,6 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
     scenes.push({ id: "p-first", kind: "text", accent: "gold", eyebrow: `Your first NN of ${year}`, title: data.first_nn_name, description: formatDay(data.first_nn_date) });
   }
 
-  scenes.push({ id: "p-milestones", kind: "text", accent: "cyan", eyebrow: "Milestones", title: milestones.length ? `${milestones.length} milestone${milestones.length === 1 ? "" : "s"} unlocked` : "Your first milestone is waiting", description: milestones.length ? "Every one earned by showing up" : "Five nights unlocks the first one", chart: milestones.length ? { type: "chips", items: milestones.map((label) => ({ label })) } : undefined });
   if (data.personality) {
     scenes.push({ id: "p-personality", kind: "text", accent: "coral", eyebrow: "Your YM personality", title: data.personality, description: data.personality_description ?? "", chart: personalityTiers.some((tier) => tier.label === data.personality) ? { type: "ladder", heading: "The six YM personalities", items: personalityTiers, active: data.personality } : undefined });
   }
