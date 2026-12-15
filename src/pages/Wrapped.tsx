@@ -79,9 +79,9 @@ const Wrapped = () => {
   return (
     <div className="wrapped-root">
       <main className="wrapped-landing standalone-landing">
-        <img src={heroCollageMobile} alt="" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />
-        <img src={heroCollage} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" width={1920} height={1080} />
-        <div className="absolute inset-0 bg-background/75" />
+        <img src={heroCollageMobile} alt="" className="standalone-background md:hidden" />
+        <img src={heroCollage} alt="" className="standalone-background hidden md:block" width={1920} height={1080} />
+        <div className="fixed inset-0 bg-background/75" />
 
         <div className="wrapped-enter relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
           <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">

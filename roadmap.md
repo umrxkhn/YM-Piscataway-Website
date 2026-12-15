@@ -10,6 +10,10 @@
 
 ## Wrapped
 
+- [x] Fill the phone screen edge to edge with the Wrapped and Merch backgrounds
+
+- [x] Keep the Wrapped name field highlighted yellow even before focusing it
+
 - [x] Keep all slide text clear of the title bar on smaller screens
 - [x] Remove the question mark before the YM twin reveal
 - [x] Remove personal Wrapped sharing and download buttons, keeping See you in 2027

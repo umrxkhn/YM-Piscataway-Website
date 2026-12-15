@@ -9,6 +9,7 @@
 - No admin UI for Wrapped: the owner sends statistics, attendance and photos in chat and the agent loads them into the Wrapped tables.
 - Merch is a static standalone `/merch` page without a header, footer, homepage section or newsletter functions, because the owner wants the same uninterrupted presentation as Wrapped.
 - Wrapped and Merch use the shared `standalone-landing` viewport-centered layout and short-screen spacing so their landing content fits without ordinary page scrolling.
+- Wrapped and Merch use fixed viewport-covering background layers with safe-area viewport support, so mobile backgrounds stay edge to edge as the browser height changes.
 - Wrapped player measures its title bar and available content space, scaling only overflowing slide content, so both chapter and personal slides stay clear of controls on any screen size.
 - Personal Wrapped ranking neighbours and the attendance twin come from `get_personal_wrapped_by_name` using yearly totals only; the twin is the closest total, never described as overlapping nights.
 - Wrapped infographics are data, not code: a chapter slide's ranking or chart lives in the `wrapped_slides.chart` JSON column and is rendered by `WrappedChart`, so the owner's numbers change without a code change.

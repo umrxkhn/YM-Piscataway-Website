@@ -118,12 +118,13 @@
 .wrapped-input {
   width: 100%;
   min-height: 3.25rem;
-  border: 1px solid hsl(var(--wrapped-foreground) / 0.22);
+  border: 1px solid hsl(var(--wrapped-gold));
   border-radius: 0.375rem;
   background: hsl(var(--wrapped-background) / 0.45);
   color: hsl(var(--wrapped-foreground));
   padding: 0.8rem 1.2rem;
   outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--wrapped-gold) / 0.14), 0 0 20px 2px hsl(var(--wrapped-gold) / 0.2);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
