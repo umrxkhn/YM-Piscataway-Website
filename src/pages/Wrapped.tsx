@@ -101,7 +101,7 @@ const Wrapped = () => {
 
   return (
     <div className="wrapped-root">
-      <main className="wrapped-landing flex items-center justify-center px-5 py-12">
+      <main className="wrapped-landing standalone-landing">
         <img src={heroCollageMobile} alt="" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />
         <img src={heroCollage} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" width={1920} height={1080} />
         <div className="absolute inset-0 bg-background/75" />

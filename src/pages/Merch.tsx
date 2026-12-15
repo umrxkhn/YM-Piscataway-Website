@@ -14,14 +14,14 @@ const Merch = () => {
   }, []);
 
   return (
-    <div className="flex min-h-[100svh] flex-col bg-background">
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-12">
+    <div className="flex min-h-[100dvh] flex-col bg-background">
+      <main className="standalone-landing relative overflow-hidden">
         <img src={heroCollageMobile} alt="" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" />
         <img src={heroCollage} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" width={1920} height={1080} />
         <div className="absolute inset-0 bg-background/80" />
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.14),transparent_60%)]" />
 
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
+        <div className="merch-content relative z-10 mx-auto max-w-3xl text-center">
           <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
             <ArrowLeft size={16} aria-hidden="true" /> Back to home
           </Link>

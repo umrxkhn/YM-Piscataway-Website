@@ -7,7 +7,7 @@
   --wrapped-lime: 43 80% 50%;
   --wrapped-violet: 43 80% 65%;
   --wrapped-muted: 0 0% 60%;
-  min-height: 100svh;
+  min-height: 100dvh;
   background: hsl(var(--wrapped-background));
   color: hsl(var(--wrapped-foreground));
   font-family: Inter, sans-serif;
@@ -24,7 +24,7 @@
 
 .wrapped-landing {
   position: relative;
-  min-height: 100svh;
+  min-height: 100dvh;
   overflow: hidden;
   background: hsl(var(--wrapped-background));
 }
