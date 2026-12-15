@@ -41,6 +41,7 @@ export type StoryScene = {
   image?: string;
   sample?: boolean;
   twinName?: string | null;
+  twinSelfName?: string;
   durationMs?: number;
   footer?: ReactNode;
   chart?: SceneChart;
@@ -178,10 +179,10 @@ export function personalToScenes(data: PersonalWrapped): StoryScene[] {
         ? `You both came to ${mine} ${mine === 1 ? "night" : "nights"} this year`
         : `You came to ${mine} ${mine === 1 ? "night" : "nights"}, he came to ${data.attendance_twin_nights}, the closest to you of any brother`,
       twinName: data.attendance_twin,
+      twinSelfName: data.display_name ?? firstName,
       durationMs: 11000,
     });
   }
-  scenes.push({ id: "p-thanks", kind: "text", accent: "gold", eyebrow: "You belong here", title: `${firstName}, YM wouldn’t be the same without you`, description: "Thank you for being part of our brotherhood" });
   scenes.push({ id: "p-closing", kind: "closing", accent: "gold", eyebrow: "Looking ahead", title: "See you in 2027", description: "More Fridays, more growth, more brotherhood, InshaAllah" });
 
   return scenes;

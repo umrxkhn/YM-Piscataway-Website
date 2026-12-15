@@ -10,8 +10,10 @@
 
 ## Wrapped
 
+- [x] Give Your YM twin a gold, screenshot-ready card and check phone and desktop layouts
+
 - [x] Remove chapter slide 9, Brothers came 10 or more nights
-- [x] Add one more personal Wrapped slide — a personal thank-you before See you in 2027
+- [x] Remove personal slide 10 (the extra thank-you), keeping the complete personal story at 10 slides
 
 - [x] Space out the Wrapped landing page and remove nonessential copy
 - [x] Remove the Merch page completely and confirm no Merch entry in the dropdown

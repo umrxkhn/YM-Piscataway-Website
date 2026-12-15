@@ -65,7 +65,17 @@ describe("personal Wrapped scenes", () => {
 
   it("never shows hours, streak, activity, first night or twin when they were not recorded", () => {
     const ids = personalToScenes({ ...base, attendance_percentile: 14 }).map((scene) => scene.id);
-    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-personality", "p-thanks", "p-closing"]);
+    expect(ids).toEqual(["p-intro", "p-nn", "p-rate", "p-percentile", "p-personality", "p-closing"]);
+  });
+
+  it("keeps the complete yearly summary at ten slides without the extra thank-you", () => {
+    const scenes = personalToScenes({ ...base, attendance_percentile: 14, total_hours: 180, live_rank: 24, roster_average: 14.5, ranking_neighbors: [
+      { name: "Adam Syed", nights: 31, rank: 23, is_self: false },
+      { name: "Ali Khan", nights: 30, rank: 24, is_self: true },
+    ], attendance_twin: "Bilal Noor", attendance_twin_nights: 30 });
+    expect(scenes).toHaveLength(10);
+    expect(scenes.map((scene) => scene.id)).not.toContain("p-thanks");
+    expect(scenes[9].id).toBe("p-closing");
   });
 
   it("shows the hours slide with the hours it was given, 6 per night", () => {
