@@ -58,12 +58,6 @@ const Merch = () => {
         </div>
       </main>
 
-      <footer className="border-t border-border bg-background py-8 text-center">
-        <Link to="/" className="font-heading text-lg font-bold text-gold-gradient transition-opacity hover:opacity-80">
-          Young Muslims Piscataway
-        </Link>
-        <p className="mt-2 text-sm text-muted-foreground">For the youth – By the youth · Est. 2001</p>
-      </footer>
     </div>
   );
 };
