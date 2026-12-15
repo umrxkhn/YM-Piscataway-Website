@@ -45,7 +45,7 @@ export type RankingNeighbor = { name: string; nights: number; rank: number; is_s
 export const defaultWrappedSettings: WrappedSettings = {
   id: "piscataway-2026",
   chapter_name: "YM Piscataway",
-  title: "Piscataway Wrapped 2026",
+  title: "YM Piscataway Wrapped 2026",
   subtitle: "Every Friday, every halaqah, every memory. One year of brotherhood, wrapped.",
   year: 2026,
   published: true,
