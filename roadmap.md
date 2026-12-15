@@ -31,3 +31,4 @@
 - [x] Add more info slides from the owner's stats file
 - [x] Use the owner's pasted Wrapped notes for more slides and remove the Wave line
 - [x] Show halaqah topics without counts, only the total number of halaqahs
+- [x] Remove chapter slides 5 and 9, remove Nights tracked from slide 6, and replace How we learned with recurring halaqah reminders
