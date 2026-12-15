@@ -36,6 +36,9 @@ const Merch = () => {
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.14),transparent_60%)]" />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
+          <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to home
+          </Link>
           <p className="font-heading text-sm tracking-[0.3em] text-primary sm:text-base">YOUNG MUSLIMS PISCATAWAY</p>
           <h1 className="mt-4 font-heading text-6xl font-normal leading-tight tracking-tight text-gold-gradient sm:text-8xl">OUR MERCH</h1>
           <div aria-hidden="true" className="mx-auto my-6 flex max-w-48 items-center gap-3">
@@ -65,12 +68,6 @@ const Merch = () => {
               <Instagram size={18} aria-hidden="true" />
               Follow For The Drop
             </a>
-            <Link
-              to="/"
-              className="rounded-md border border-primary px-8 py-3 font-semibold text-primary transition-all duration-200 hover:scale-105 hover:bg-primary/10 hover:shadow-[0_0_20px_2px_hsl(var(--primary)/0.4)]"
-            >
-              Back To Home
-            </Link>
           </div>
         </div>
       </main>
