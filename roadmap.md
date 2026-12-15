@@ -18,7 +18,8 @@
 - [x] Test calculations, security-sensitive flows, mobile controls, and production build
 - [x] Load the real chapter statistics and per-brother attendance totals
 - [ ] Load real Wrapped photos when the owner sends them
-- [ ] Owner to confirm the two Hamza Memon entries and brothers listed by first name only
+- [x] Rename or remove the partial-name roster entries as the owner listed
+- [ ] Owner to confirm how Ahsan Ahmed (Hassan) Neegy should type his name
 - [x] Switch personal Wrapped to name lookup and match the homepage theme
 - [x] Add gold highlight without bounce to the personal Wrapped card and name field
 - [x] Restrict Wrapped photo downloads to images used in published slides
