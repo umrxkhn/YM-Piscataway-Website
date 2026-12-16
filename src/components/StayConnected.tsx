@@ -25,7 +25,7 @@ const StayConnected = () => {
         </p>
 
         <div className="flex flex-col items-center mt-8 mb-10 gap-2">
-          <a href="https://www.instagram.com/ym.piscataway.brothers/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 border border-primary/50 rounded-xl px-5 py-3 bg-transparent interactive-card">
+          <a href="https://www.instagram.com/ym.piscataway.brothers/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 border border-primary/50 rounded-full px-5 py-3 bg-transparent interactive-card">
             <img src={instagramLogo} alt="Instagram" className="w-10 h-10 object-contain" loading="lazy" width={512} height={512} />
             <h3 className="font-heading text-lg font-bold text-foreground">@ym.piscataway.brothers</h3>
           </a>
@@ -39,7 +39,7 @@ const StayConnected = () => {
               href={post.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block overflow-hidden rounded-lg border border-primary/50 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_20px_2px_hsl(43_80%_50%/0.4)]"
+              className="group block overflow-hidden rounded-[1.75rem] border border-primary/50 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_20px_2px_hsl(43_80%_50%/0.4)]"
             >
               {/* Header */}
               <div className="flex items-center justify-between px-2 py-1.5 sm:px-3 sm:py-2.5">

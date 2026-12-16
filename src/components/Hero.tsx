@@ -39,13 +39,13 @@ const Hero = () => {
         <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="#about"
-            className="bg-gold-gradient text-primary-foreground px-8 py-3 rounded-md font-semibold transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_2px_hsl(43_80%_50%/0.4)]"
+            className="bg-gold-gradient text-primary-foreground px-8 py-3 rounded-full font-semibold transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_2px_hsl(43_80%_50%/0.4)]"
           >
             Learn More
           </a>
           <a
             href="#contact"
-            className="border border-primary text-primary px-8 py-3 rounded-md font-semibold transition-all duration-200 hover:bg-primary/10 hover:scale-105 hover:shadow-[0_0_20px_2px_hsl(43_80%_50%/0.4)]"
+            className="border border-primary text-primary px-8 py-3 rounded-full font-semibold transition-all duration-200 hover:bg-primary/10 hover:scale-105 hover:shadow-[0_0_20px_2px_hsl(43_80%_50%/0.4)]"
           >
             Get Involved
           </a>
