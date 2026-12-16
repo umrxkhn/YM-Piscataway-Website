@@ -79,3 +79,4 @@
 - [x] Stop the Back To Home link bouncing
 - [x] Bring back the Play button's bounce and pulsing highlight, keeping the softer color
 - [x] Match the Play button gold to the page gold and give every Wrapped control the same rounded shape
+- [ ] Give the Wrapped link its own WhatsApp preview wording (shared links already show the site title, description and image; a Wrapped-only one waits on the owner choosing the upgrade or new sitewide wording)
