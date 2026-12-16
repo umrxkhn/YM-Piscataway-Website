@@ -78,3 +78,4 @@
 - [x] Tone down the Play button: softer gold, no pulsing glow, cleaner modern shape
 - [x] Stop the Back To Home link bouncing
 - [x] Bring back the Play button's bounce and pulsing highlight, keeping the softer color
+- [x] Match the Play button gold to the page gold and give every Wrapped control the same rounded shape
