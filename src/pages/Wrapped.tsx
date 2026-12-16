@@ -83,10 +83,10 @@ const Wrapped = () => {
       <main className="wrapped-landing standalone-landing">
         <img src={heroCollageMobile} alt="" className="standalone-background md:hidden" />
         <img src={heroCollage} alt="" className="standalone-background hidden md:block" width={1920} height={1080} />
-        <div className="fixed inset-0 bg-background/75" />
+        <div className="wrapped-landing-overlay fixed inset-0" />
 
         <div className="wrapped-enter wrapped-landing-content relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
+          <Link to="/" className="wrapped-home-link inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
             <ArrowLeft size={16} aria-hidden="true" /> Back To Home
           </Link>
           <h1 className="wrapped-landing-title font-heading font-normal uppercase text-gold-gradient">
@@ -105,8 +105,8 @@ const Wrapped = () => {
             )}
           </div>
 
-          <section className="wrapped-unlock-card w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] p-5 text-center sm:p-6">
-            <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
+          <section className="wrapped-unlock-card w-full max-w-xl p-5 text-center sm:p-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em]">Unlock Your Personal Wrapped</h2>
 
             <form onSubmit={unlock} className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <input

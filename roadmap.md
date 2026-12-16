@@ -10,6 +10,8 @@
 
 ## Wrapped
 
+- [x] Unify the Wrapped landing's background, borders and controls while preserving its compact button and screen fit
+
 - [x] Replace the oversized chapter button with a compact modern action and check phone and desktop layouts
 
 - [x] Add a stronger gold backdrop and subtle reveal to the twin slide without extra statistics, and check small screens
