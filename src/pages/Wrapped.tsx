@@ -98,7 +98,7 @@ const Wrapped = () => {
           <div className="wrapped-chapter-entry">
             <button type="button" className="wrapped-button wrapped-button--chapter" disabled={!canPlay} onClick={() => setMode("chapter")}>
               <Play size={17} fill="currentColor" aria-hidden="true" />
-              <span>Play Piscataway Wrapped</span>
+              <span>Play YM Piscataway Wrapped</span>
             </button>
             {!wrapped.isLoading && !settings.published && (
               <p className="text-sm text-[hsl(var(--wrapped-muted))]">Piscataway Wrapped is coming soon</p>
