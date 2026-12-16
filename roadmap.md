@@ -74,3 +74,4 @@
 
 - [x] Make the Back To Home link bounce, then smaller and clear instead of gold
 - [x] Make the Play YM Piscataway Wrapped button more prominent and clickable without enlarging it
+- [x] Keep the Back To Home link and Play button bouncing all the time, not only on hover
