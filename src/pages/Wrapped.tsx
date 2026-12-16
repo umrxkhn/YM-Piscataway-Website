@@ -95,16 +95,20 @@ const Wrapped = () => {
             <span className="wrapped-landing-title-event block tracking-wide">WRAPPED {settings.year}</span>
           </h1>
 
-          <div className="flex flex-col items-center gap-3">
-            <button type="button" className="wrapped-button" disabled={!canPlay} onClick={() => setMode("chapter")}>
-              <Play size={18} fill="currentColor" /> Play Piscataway Wrapped
+          <div className="wrapped-chapter-entry w-full max-w-xl">
+            <button type="button" className="wrapped-button wrapped-button--chapter" disabled={!canPlay} onClick={() => setMode("chapter")}>
+              <span className="wrapped-chapter-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
+              <span className="wrapped-chapter-copy">
+                <span className="wrapped-chapter-kicker">Our year together</span>
+                <span className="wrapped-chapter-label">Play Piscataway Wrapped</span>
+              </span>
             </button>
             {!wrapped.isLoading && !settings.published && (
               <p className="text-sm text-[hsl(var(--wrapped-muted))]">Piscataway Wrapped is coming soon</p>
             )}
           </div>
 
-          <section className="wrapped-unlock-card w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] bg-transparent p-5 text-center sm:p-6">
+          <section className="wrapped-unlock-card w-full max-w-xl rounded-xl border border-[hsl(var(--wrapped-gold)/0.5)] p-5 text-center sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.24em]">Unlock Your Personal Wrapped</h2>
 
             <form onSubmit={unlock} className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -123,7 +127,7 @@ const Wrapped = () => {
                   setEmptyNameError(false);
                 }}
               />
-              <button type="submit" className="wrapped-button shrink-0" disabled={!settings.published || personal.isFetching}>
+              <button type="submit" className="wrapped-button wrapped-button--ghost shrink-0" disabled={!settings.published || personal.isFetching}>
                 Unlock
               </button>
             </form>
