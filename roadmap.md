@@ -77,3 +77,4 @@
 - [x] Keep the Play button gently moving all the time, not only on hover
 - [x] Tone down the Play button: softer gold, no pulsing glow, cleaner modern shape
 - [x] Stop the Back To Home link bouncing
+- [x] Bring back the Play button's bounce and pulsing highlight, keeping the softer color
