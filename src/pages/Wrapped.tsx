@@ -86,8 +86,8 @@ const Wrapped = () => {
         <div className="wrapped-landing-overlay fixed inset-0" />
 
         <div className="wrapped-enter wrapped-landing-content relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
-          <Link to="/" className="wrapped-home-link inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
-            <ArrowLeft size={16} aria-hidden="true" /> Back To Home
+          <Link to="/" className="wrapped-home-link inline-flex items-center gap-1.5 text-xs font-medium">
+            <ArrowLeft size={13} aria-hidden="true" /> Back To Home
           </Link>
           <h1 className="wrapped-landing-title font-heading font-normal uppercase text-gold-gradient">
             <span className="wrapped-landing-title-main block tracking-tight">YOUNG MUSLIMS</span>

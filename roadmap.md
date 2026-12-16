@@ -71,3 +71,6 @@
 - [x] Add a personal ranking slide showing the three brothers above and below, with full names, for every brother
 - [x] Add an attendance twin slide: the brother whose nights attended are closest to yours
 - [x] Remove the merch section from the homepage and build a separate /merch Coming soon page that matches the homepage look
+
+- [x] Make the Back To Home link bounce, then smaller and clear instead of gold
+- [x] Make the Play YM Piscataway Wrapped button more prominent and clickable without enlarging it
