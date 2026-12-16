@@ -9,7 +9,7 @@
 - No admin UI for Wrapped: the owner sends statistics, attendance and photos in chat and the agent loads them into the Wrapped tables.
 - Keep Merch out of the routes and navigation because the owner removed the page entirely.
 - Wrapped uses the `standalone-landing` viewport-centered layout and short-screen spacing so its landing content fits without ordinary page scrolling.
-- Keep chapter playback the dominant full-width gold action and personal Unlock outlined within a matching dark panel, so the two paths have a clear visual hierarchy.
+- Keep chapter playback a compact gold action and personal Unlock outlined within a matching dark panel, so the two paths have a clear visual hierarchy without an oversized banner.
 - Wrapped uses fixed viewport-covering background layers with safe-area viewport support, so mobile backgrounds stay edge to edge as the browser height changes.
 - Wrapped player measures its title bar and available content space, scaling only overflowing slide content, so both chapter and personal slides stay clear of controls on any screen size.
 - Personal Wrapped ranking neighbours and the attendance twin come from `get_personal_wrapped_by_name` using yearly totals only; the twin is the closest total, never described as overlapping nights.

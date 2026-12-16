@@ -10,6 +10,8 @@
 
 ## Wrapped
 
+- [x] Replace the oversized chapter button with a compact modern action and check phone and desktop layouts
+
 - [x] Add a stronger gold backdrop and subtle reveal to the twin slide without extra statistics, and check small screens
 
 - [x] Make the twin-only reveal stronger, remove the viewer's name and check screenshot layouts

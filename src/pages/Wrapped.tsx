@@ -95,13 +95,10 @@ const Wrapped = () => {
             <span className="wrapped-landing-title-event block tracking-wide">WRAPPED {settings.year}</span>
           </h1>
 
-          <div className="wrapped-chapter-entry w-full max-w-xl">
+          <div className="wrapped-chapter-entry">
             <button type="button" className="wrapped-button wrapped-button--chapter" disabled={!canPlay} onClick={() => setMode("chapter")}>
-              <span className="wrapped-chapter-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
-              <span className="wrapped-chapter-copy">
-                <span className="wrapped-chapter-kicker">Our year together</span>
-                <span className="wrapped-chapter-label">Play Piscataway Wrapped</span>
-              </span>
+              <Play size={17} fill="currentColor" aria-hidden="true" />
+              <span>Play Piscataway Wrapped</span>
             </button>
             {!wrapped.isLoading && !settings.published && (
               <p className="text-sm text-[hsl(var(--wrapped-muted))]">Piscataway Wrapped is coming soon</p>
